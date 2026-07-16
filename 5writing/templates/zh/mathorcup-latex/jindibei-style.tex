@@ -1,0 +1,49 @@
+% Unified Chinese paper style: Jindibei Word sample.
+\usepackage[a4paper,top=2.54cm,bottom=2.54cm,left=3.175cm,right=3.175cm]{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\IfFontExistsTF{KaiTi}{\setCJKmainfont{KaiTi}}{\setCJKmainfont{FandolKai-Regular}}
+\IfFontExistsTF{Microsoft YaHei}{\newCJKfontfamily\jindiyahei{Microsoft YaHei}}{\newcommand{\jindiyahei}{\heiti}}
+
+\setstretch{1.5}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\footskip}{0.79cm}
+
+\titleformat{\section}
+  {\centering\fontsize{18pt}{27pt}\heiti\bfseries}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\fontsize{14pt}{21pt}\heiti\mdseries}
+  {\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\fontsize{12pt}{18pt}\songti\bfseries\itshape}
+  {\thesubsubsection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4.5pt}
+\titlespacing*{\subsubsection}{0pt}{7.5pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\fontsize{9pt}{10.8pt}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\JindiPaperTitle}[1]{%
+  \par\vspace{12pt}\begin{center}%
+  {\fontsize{22pt}{33pt}\selectfont\kaishu\bfseries #1}%
+  \end{center}\vspace{3pt}\par
+}
+\newcommand{\JindiAbstractTitle}{%
+  \begin{center}{\fontsize{10.5pt}{15.75pt}\selectfont\jindiyahei\bfseries 摘要}\end{center}%
+}
+\newcommand{\JindiKeywords}[1]{%
+  \par{\fontsize{12pt}{18pt}\selectfont\heiti\bfseries 关键词：#1}\par
+}
+\AtBeginEnvironment{thebibliography}{%
+  \setlength{\parindent}{0pt}\raggedright\fontsize{12pt}{18pt}\selectfont\kaishu
+}

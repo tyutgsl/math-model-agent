@@ -1,9 +1,8 @@
-﻿% !TEX program = xelatex
+% !TEX program = xelatex
 % =============================================================================
 %  华为杯（中国研究生数学建模竞赛）LaTeX 模板
 %  对应 Typst 模板 zh/huaweibei/main.typ 的全部功能。
 %
-%  字体依赖（正文宋体 12pt / 标题加粗 / 英文数字 Times New Roman）：
 %    - 规范字体：SimSun（宋体）、SimHei（黑体）、KaiTi（楷体）。
 %    - 本模板默认使用 ctex 的 fontset=windows，在 macOS 上自动选用同族等价字体
 %      Songti SC / Heiti SC / Kaiti SC，确保开箱即用。
@@ -15,8 +14,6 @@
 \documentclass[fontset=windows, 12pt, a4paper]{ctexart}
 
 % ---------- 页面：A4，上 30mm，下 25mm，左右 22.5mm ----------
-\usepackage[a4paper, top=30mm, bottom=25mm, left=22.5mm, right=22.5mm]{geometry}
-
 % ---------- 数学 ----------
 \usepackage{amsmath}
 
@@ -34,10 +31,6 @@
 \IfFontExistsTF{Menlo}{\setmonofont{Menlo}}{}
 
 % ---------- 正文：12pt，首行缩进 2em，两端对齐 ----------
-% typst leading 1.02em => \linespread ≈ (1+1.02)/1.2 ≈ 1.68
-\linespread{1.68}
-\setlength{\parindent}{2em}
-
 % ---------- 标题编号（\ctexset 配置） ----------
 % 一级标题用阿拉伯数字"1."，二级及以下用 1.1 / 1.1.1
 \ctexset{
@@ -48,18 +41,6 @@
 
 % ---------- 标题格式（titlesec 配置） ----------
 \usepackage{titlesec}
-\titleformat{\section}
-  {\centering\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\arabic{section}.}{1em}{}
-\titleformat{\subsection}
-  {\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\arabic{section}.\arabic{subsection}}{1em}{}
-\titleformat{\subsubsection}
-  {\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}{1em}{}
-\titlespacing{\section}       {0pt}{1.15em}{1.0em}
-\titlespacing{\subsection}    {0pt}{0.85em}{0.55em}
-\titlespacing{\subsubsection} {0pt}{0.75em}{0.45em}
 
 % ---------- 目录（tocloft 点线引导） ----------
 \usepackage{tocloft}
@@ -93,9 +74,7 @@
 % ---------- 自定义命令（对应 Typst 函数） ----------
 % \coverpage：封面页，logo + title + 信息表
 \newcommand{\coverpage}{%
-  \thispagestyle{empty}%
-  \setcounter{page}{0}%
-  \begin{center}
+\begin{center}
     \includegraphics[width=14.5cm]{logo.pdf}\\[1.35cm]
     \includegraphics[width=10.8cm]{title.pdf}\\[2.35cm]
     \begin{tabular}{p{4.2cm}p{9.5cm}}
@@ -115,12 +94,11 @@
 }
 % \abstractpage：摘要页，title 图 + 题目 + 摘要 + 关键词
 \newcommand{\abstractpage}{%
-  \setcounter{page}{1}%
-  \begin{center}
+\begin{center}
     \includegraphics[width=10.8cm]{title.pdf}\\[0.65cm]
     {\fontsize{12pt}{14.4pt} 题\quad 目\quad}%
     \parbox{10cm}{%
-      \centering{\fontsize{15pt}{18pt}\heiti\bfseries [论文标题]}%
+      \centering{\fontsize{22pt}{33pt}\selectfont\kaishu\bfseries [论文标题]}%
       \par\vspace{2pt}%
       \rule{10cm}{0.5pt}%
     }\\[0.45cm]
@@ -128,7 +106,7 @@
   \end{center}
   中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论\par
   \vspace{0.65em}
-  {\heiti\bfseries 关键词：}关键词1 \quad 关键词2 \quad 关键词3\par
+  \noindent{\fontsize{12pt}{18pt}\selectfont\heiti\bfseries 关键词：关键词1 \quad 关键词2 \quad 关键词3}\par
   \newpage
 }
 % \tocpage：目录页，标题"目录"居中 16pt 黑体加粗，点线引导
@@ -170,7 +148,9 @@
   \end{center}
 }
 
-\begin{document}
+\\input{jindibei-style.tex}
+
+\\begin{document}
 
 % 封面（不编号）
 \coverpage

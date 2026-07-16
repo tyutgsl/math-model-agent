@@ -1,9 +1,8 @@
-﻿% !TEX program = xelatex
+% !TEX program = xelatex
 % =============================================================================
 %  中文默认数学建模论文 LaTeX 模板
 %  对应 Typst 模板 zh/default/main.typ 的全部功能。
 %
-%  字体依赖（正文宋体 12pt / 标题加粗 / 英文数字 Times New Roman）：
 %    - 规范字体：SimSun（宋体）、SimHei（黑体）、KaiTi（楷体）。
 %    - 本模板默认使用 ctex 的 fontset=windows，在 macOS 上自动选用同族等价字体
 %      Songti SC / Heiti SC / Kaiti SC，确保开箱即用。
@@ -14,9 +13,6 @@
 % =============================================================================
 \documentclass[fontset=windows, 12pt, a4paper]{ctexart}
 
-% ---------- 页面：A4，上下左右 2.5cm ----------
-\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
-
 % ---------- 数学 ----------
 \usepackage{amsmath}
 
@@ -25,10 +21,6 @@
 \IfFontExistsTF{Menlo}{\setmonofont{Menlo}}{}
 
 % ---------- 正文：12pt，首行缩进 2em，两端对齐，行距 0.78em ----------
-% 正文基线行距约 20pt，\linespread 因子 ≈ 1.389
-\linespread{1.389}
-\setlength{\parindent}{2em}
-
 % ---------- 标题编号（\ctexset 配置） ----------
 % 默认模板使用阿拉伯数字编号：1 / 1.1 / 1.1.1
 \ctexset{
@@ -38,20 +30,7 @@
 }
 
 % ---------- 标题格式（titlesec 配置） ----------
-% 对应 Typst：一级 15pt 居中加粗，二级 12pt 加粗，三级 12pt 加粗
 \usepackage{titlesec}
-\titleformat{\section}
-  {\centering\fontsize{15pt}{18pt}\heiti\bfseries}
-  {\arabic{section}}{1em}{}
-\titleformat{\subsection}
-  {\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\arabic{section}.\arabic{subsection}}{1em}{}
-\titleformat{\subsubsection}
-  {\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}{1em}{}
-\titlespacing{\section}       {0pt}{1.6em}{0.9em}
-\titlespacing{\subsection}    {0pt}{1.0em}{0.45em}
-\titlespacing{\subsubsection} {0pt}{0.8em}{0.35em}
 
 % ---------- 目录（tocloft 点线引导） ----------
 \usepackage{tocloft}
@@ -84,33 +63,20 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[C]{}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0pt}
-
 % ---------- 自定义命令（对应 Typst 函数） ----------
 % \papertitle{标题}：居中 16pt 加粗标题
-\newcommand{\papertitle}[1]{%
-  \thispagestyle{empty}%
-  \begin{center}
-    {\fontsize{16pt}{19.2pt}\heiti\bfseries #1}
-  \end{center}
-  \vspace{1em}
-}
+\\newcommand{\\papertitle}[1]{\\JindiPaperTitle{#1}}
 % \abstractcn{摘要正文}{关键词}：居中“摘  要”标题（14pt 加粗）+ 正文 + “关键词：”加粗 + 关键词 + 换页
-\newcommand{\abstractcn}[2]{%
-  \begin{center}{\fontsize{12pt}{14.4pt}\heiti\bfseries 摘\hspace{2em}要}\end{center}
-  \vspace{0.6em}
-  #1\par
-  \vspace{0.65em}
-  \noindent{\heiti\bfseries 关键词：}#2\par
-  \newpage
+\\newcommand{\\abstractcn}[2]{%
+  \\JindiAbstractTitle
+  #1\\par
+  \\JindiKeywords{#2}
+  \\newpage
 }
 % \tocpage：目录页，标题“目录”居中 15pt 黑体加粗，点线引导，页码从 1 开始
 \makeatletter
 \newcommand{\tocpage}{%
-  \setcounter{page}{1}%
-  \begin{center}
+\begin{center}
     {\fontsize{15pt}{18pt}\heiti\bfseries 目录}
   \end{center}
   \vspace{1em}
@@ -145,7 +111,9 @@
   \end{center}
 }
 
-\begin{document}
+\\input{jindibei-style.tex}
+
+\\begin{document}
 
 % 标题页（不编号、不显示页码）
 \vspace*{1.85cm}

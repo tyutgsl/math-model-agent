@@ -1,3 +1,5 @@
+#set text(font: jindi-kai-font, size: 12pt, lang: "zh")
+#set par(first-line-indent: 0pt, justify: false, leading: 0.5em, spacing: 0pt)
 // References. Replace with the real bibliography in the format required by APMCM
 // (typically IEEE or APA). One entry per line; each `#bibliography`-style entry
 // is optional here — these are plain references rendered as a list.

@@ -1,9 +1,8 @@
-﻿% !TEX program = xelatex
+% !TEX program = xelatex
 % =============================================================================
 %  五一杯数学建模竞赛 LaTeX 模板
 %  对应 Typst 模板 zh/wuyibei/main.typ 的全部功能。
 %
-%  字体依赖（正文宋体 12pt / 标题加粗 / 英文数字 Times New Roman）：
 %    - 规范字体：SimSun（宋体）、SimHei（黑体）、KaiTi（楷体）。
 %    - 本模板默认使用 ctex 的 fontset=windows，在 macOS 上自动选用同族等价字体
 %      Songti SC / Heiti SC / Kaiti SC，确保开箱即用。
@@ -13,9 +12,6 @@
 %  编译方式：xelatex main.tex （需运行两遍以生成目录）
 % =============================================================================
 \documentclass[fontset=windows, 12pt, a4paper]{ctexart}
-
-% ---------- 页面：A4，上下左右 2.5cm ----------
-\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
 
 % ---------- 数学 ----------
 \usepackage{amsmath}
@@ -28,9 +24,6 @@
 \IfFontExistsTF{Menlo}{\setmonofont{Menlo}}{}
 
 % ---------- 正文：12pt，首行缩进 2em，两端对齐 ----------
-\linespread{1.43}
-\setlength{\parindent}{2em}
-
 % ---------- 标题编号（\ctexset 配置） ----------
 % 一级标题用中文数字“一、二、三、”，二级及以下用 1.1 / 1.1.1
 \ctexset{
@@ -42,18 +35,6 @@
 % ---------- 标题格式（titlesec 配置） ----------
 % 对应 Typst：一级 15.5pt 居中黑体加粗，二级 13pt 黑体加粗，三级 12pt 黑体加粗
 \usepackage{titlesec}
-\titleformat{\section}
-  {\centering\fontsize{15.5pt}{18.6pt}\heiti\bfseries}
-  {\chinese{section}、}{1em}{}
-\titleformat{\subsection}
-  {\fontsize{13pt}{15.6pt}\heiti\bfseries}
-  {\arabic{section}.\arabic{subsection}}{1em}{}
-\titleformat{\subsubsection}
-  {\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}{1em}{}
-\titlespacing{\section}       {0pt}{1.55em}{1.25em}
-\titlespacing{\subsection}    {0pt}{1.18em}{0.95em}
-\titlespacing{\subsubsection} {0pt}{0.85em}{0.55em}
 
 % ---------- 目录（tocloft 点线引导） ----------
 \usepackage{tocloft}
@@ -142,7 +123,7 @@
     {\heiti\bfseries 题目：}\underline{\hspace{3.4cm}[论文标题]\hspace{0pt}}
   \end{center}
   \vspace{1em}
-  \noindent {\heiti\bfseries 关键词：}关键词1\hspace{0.8em}关键词2\hspace{0.8em}关键词3\hspace{0.8em}关键词4\hspace{0.8em}关键词5\par
+  \noindent{\fontsize{12pt}{18pt}\selectfont\heiti\bfseries 关键词：关键词1\hspace{0.8em}关键词2\hspace{0.8em}关键词3\hspace{0.8em}关键词4\hspace{0.8em}关键词5}\par
   \vspace{0.55em}
   \noindent {\heiti\bfseries 摘\quad 要：}\par
   \vspace{0.55em}
@@ -200,7 +181,9 @@
   \end{center}
 }
 
-\begin{document}
+\\input{jindibei-style.tex}
+
+\\begin{document}
 
 % 承诺书页
 \commitmentpage

@@ -1,6 +1,7 @@
-﻿#set document(title: "[论文标题]", author: ())
+#include("jindibei-style.typ")
+#set document(title: "[论文标题]", author: ())
 
-#let song-font = ("SimSun", "Songti SC", "STSong", "Times New Roman")
+#let song-font = jindi-kai-font
 #let kai-font = ("KaiTi", "Kaiti SC", "STKaiti", "SimSun")
 #let hei-font = ("SimHei", "Heiti SC", "STHeiti", "SimSun")
 #let code-font = ("Courier New", "Menlo")
@@ -16,25 +17,9 @@
   }
 }
 
-#set page(
-  paper: "a4",
-  margin: (top: 30mm, bottom: 25mm, left: 22.5mm, right: 22.5mm),
-  numbering: "1",
-)
-#set text(font: song-font, size: 12pt, lang: "zh")
-#set par(first-line-indent: (amount: 2em, all: true), justify: true, leading: 1.02em, spacing: 0.65em)
 #set enum(numbering: "1.")
 #set heading(numbering: heading-numbering)
 #set math.equation(numbering: "(1)")
-#show heading.where(level: 1): it => block(above: 1.15em, below: 1.0em, width: 100%)[
-  #align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[#it]]
-]
-#show heading.where(level: 2): it => block(above: 0.85em, below: 0.55em)[
-  #text(font: hei-font, size: 12pt, weight: "bold")[#it]
-]
-#show heading.where(level: 3): it => block(above: 0.75em, below: 0.45em)[
-  #text(font: hei-font, size: 12pt, weight: "bold")[#it]
-]
 #show raw.where(block: true): it => block(
   inset: (x: 0.7em, y: 0.55em),
   stroke: 0.5pt + rgb("#808080"),
@@ -95,8 +80,7 @@
 ]
 
 #let cover-page() = {
-  counter(page).update(0)
-  align(center)[#image("logo.pdf", width: 14.5cm)]
+align(center)[#image("logo.pdf", width: 14.5cm)]
   v(1.35cm)
   align(center)[#image("title.pdf", width: 10.8cm)]
   v(2.35cm)
@@ -105,27 +89,23 @@
 }
 
 #let abstract-page() = {
-  counter(page).update(1)
-  align(center)[#image("title.pdf", width: 10.8cm)]
+align(center)[#image("title.pdf", width: 10.8cm)]
   v(0.65cm)
   grid(
     columns: (4.5em, 1fr),
     align: (left + horizon, center + horizon),
     text(size: 14pt)[题 #h(1em) 目],
     block(width: 100%)[
-      #align(center)[#text(font: hei-font, size: 15pt, weight: "bold")[[论文标题]]]
+      #align(center)[#text(font: jindi-kai-font, size: 22pt, weight: "bold")[[论文标题]]]
       #line(length: 100%, stroke: 0.5pt)
     ],
   )
   v(0.45cm)
-  align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[摘 #h(2em) 要：]]
+  align(center)[#text(font: jindi-yahei-font, size: 10.5pt, weight: "bold")[摘 #h(2em) 要：]]
   v(0.45cm)
   [[中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论]]
   v(0.65em)
-  block[
-    #set par(first-line-indent: 0pt)
-    #text(font: hei-font, size: 12pt, weight: "bold")[关键词：] [关键词1] #h(1em) [关键词2] #h(1em) [关键词3]
-  ]
+  jindi-keywords([关键词1；关键词2；关键词3])
   pagebreak()
 }
 
@@ -219,9 +199,8 @@
 #include("sections/8_sensitivity.typ")
 #include("sections/9_evaluation.typ")
 
-#align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[参考文献]]
+#align(center)[#text(font: jindi-hei-font, size: 18pt, weight: "bold")[参考文献]]
 
 #pagebreak()
 #align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[附录 A #h(1em) 核心代码]]
 #include("sections/A_code.typ")
-

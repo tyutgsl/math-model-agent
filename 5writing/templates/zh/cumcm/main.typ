@@ -1,5 +1,6 @@
-﻿#let body-font = ("Times New Roman", "SimSun", "NSimSun", "Songti SC", "STSong")
-#let song-font = ("SimSun", "NSimSun", "Songti SC", "STSong", "Times New Roman")
+#include("jindibei-style.typ")
+#let body-font = jindi-kai-font
+#let song-font = jindi-kai-font
 #let hei-font = ("Heiti SC", "STHeiti", "Songti SC", "STSong")
 #let kai-font = ("KaiTi", "Kaiti SC", "STKaiti", "SimSun", "Songti SC")
 
@@ -15,28 +16,9 @@
 }
 
 #set document(title: "[论文标题]", author: ())
-#set page(
-  paper: "a4",
-  margin: (top: 2.5cm, bottom: 2.5cm, left: 2.5cm, right: 2.5cm),
-  numbering: "1",
-)
-#set text(font: body-font, size: 12.05pt, lang: "zh")
-#set par(
-  first-line-indent: (amount: 2em, all: true),
-  justify: true,
-  leading: 0.72em,
-  spacing: 0.35em,
-)
 #set heading(numbering: cn-numbering)
 #set enum(numbering: "1.")
 #set table(inset: 0.45em)
-#show heading.where(level: 1): set align(center)
-#show heading.where(level: 1): set text(size: 17.3pt, weight: "bold")
-#show heading.where(level: 1): set block(above: 1.25em, below: 0.82em)
-#show heading.where(level: 2): set text(size: 14.45pt, weight: "bold")
-#show heading.where(level: 2): set block(above: 1.15em, below: 0.55em)
-#show heading.where(level: 3): set text(size: 12.05pt, weight: "bold")
-#show heading.where(level: 3): set block(above: 1.15em, below: 0.55em)
 #show figure.caption: it => text(size: 12pt, weight: "bold")[#it]
 #show raw: set text(size: 10pt, font: ("Courier New", "Menlo", "SimSun", "Songti SC"))
 #show raw.where(block: true): set block(
@@ -51,13 +33,10 @@
 #let hei = (body) => text(font: hei-font, weight: "bold", body)
 #let kai = (body) => text(font: kai-font, body)
 #let paper-title(body) = {
-  align(center)[#text(size: 17.3pt, weight: "bold")[#body]]
-  v(1em)
+  jindi-paper-title(body)
 }
-#let abstract-title() = align(center)[#text(size: 12pt, weight: "bold")[摘要]]
-#let keywords-cn(body) = block(above: 1em)[
-  #text(font: hei-font, size: 12pt, weight: "bold")[关键字：] #body
-]
+#let abstract-title() = jindi-abstract-title()
+#let keywords-cn(body) = jindi-keywords(body)
 #let abstract-cn(body, keywords) = {
   abstract-title()
   block(above: 0.15em)[#body]
@@ -120,9 +99,6 @@
     ]
   ]
 }
-
-#counter(page).update(1)
-
 #paper-title[[论文标题]]
 
 #abstract-cn[
@@ -147,4 +123,3 @@
 #references-cn()
 #pagebreak()
 #appendix-cn()
-

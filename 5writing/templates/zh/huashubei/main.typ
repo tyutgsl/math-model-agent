@@ -1,6 +1,7 @@
-﻿#set document(title: "[论文标题]", author: ())
+#include("jindibei-style.typ")
+#set document(title: "[论文标题]", author: ())
 
-#let song-font = ("SimSun", "Songti SC", "STSong", "Times New Roman")
+#let song-font = jindi-kai-font
 #let hei-font = ("SimHei", "Heiti SC", "STHeiti", "SimSun")
 #let code-font = ("Menlo", "Courier New")
 
@@ -15,18 +16,6 @@
   }
 }
 
-#set page(
-  paper: "a4",
-  margin: (top: 2.5cm, bottom: 2.5cm, left: 2.66cm, right: 2.66cm),
-  numbering: "1",
-)
-#set text(font: song-font, size: 12pt, lang: "zh")
-#set par(
-  first-line-indent: (amount: 2em, all: true),
-  justify: true,
-  leading: 0.92em,
-  spacing: 1.0em,
-)
 #set enum(
   numbering: n => [#n、],
   indent: 2em,
@@ -36,15 +25,6 @@
 )
 #set math.equation(numbering: "(1)")
 #set heading(numbering: cn-heading-numbering)
-#show heading.where(level: 1): it => block(width: 100%, above: 1.52em, below: 1.15em)[
-  #align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[#it]]
-]
-#show heading.where(level: 2): it => block(above: 1.18em, below: 1.18em)[
-  #text(font: hei-font, size: 12pt, weight: "bold")[#it]
-]
-#show heading.where(level: 3): it => block(above: 0.9em, below: 0.75em)[
-  #text(font: hei-font, size: 12pt, weight: "bold")[#it]
-]
 #show figure.caption: it => text(font: hei-font, size: 10.5pt, weight: "bold")[#it]
 #show raw.where(block: true): it => block(
   inset: (x: 0.65em, y: 0.55em),
@@ -53,16 +33,13 @@
 )[#text(font: code-font, size: 9pt)[#it]]
 
 #let abstract-page(body, keywords) = {
-  align(center)[#text(font: hei-font, size: 15pt, weight: "bold")[[论文标题]]]
+  align(center)[#text(font: jindi-kai-font, size: 22pt, weight: "bold")[[论文标题]]]
   v(0.85em)
-  align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[摘 #h(1em) 要]]
+  align(center)[#text(font: jindi-yahei-font, size: 10.5pt, weight: "bold")[摘 #h(1em) 要]]
   v(0.55em)
   body
   v(0.65em)
-  block[
-    #set par(first-line-indent: 0pt)
-    #text(font: hei-font, weight: "bold")[关键词：]#keywords
-  ]
+  jindi-keywords(keywords)
   pagebreak()
 }
 
@@ -112,7 +89,7 @@
 }
 
 #let references-section(body) = {
-  align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[参考文献]]
+  align(center)[#text(font: jindi-hei-font, size: 18pt, weight: "bold")[参考文献]]
   v(0.65em)
   block[
     #set par(first-line-indent: 0pt, spacing: 0.65em)
@@ -147,4 +124,3 @@
 #align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[附 #h(1em) 录]]
 #appendix-code-title()
 #include("sections/A_code.typ")
-

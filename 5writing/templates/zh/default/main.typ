@@ -1,26 +1,14 @@
-﻿#set document(title: "[论文标题]", author: ())
-#set page(
-  paper: "a4",
-  margin: (top: 2.5cm, bottom: 2.5cm, left: 2.5cm, right: 2.5cm),
-  numbering: none,
-)
-#set text(font: ("SimSun", "Songti SC", "STSong", "Times New Roman"), size: 12pt, lang: "zh")
-#set par(first-line-indent: (amount: 2em, all: true), justify: true, leading: 8pt, spacing: 0pt)
+#include("jindibei-style.typ")
+#set document(title: "[论文标题]", author: ())
 #set heading(numbering: "1.1")
 #set enum(numbering: "1.")
-#show heading.where(level: 1): it => block(above: 1.6em, below: 0.9em)[#align(center)[#text(font: ("Heiti SC", "STHeiti", "Songti SC"), size: 15pt, weight: "bold")[#it]]]
-#show heading.where(level: 2): it => block(above: 1.0em, below: 0.45em)[#text(font: ("Heiti SC", "STHeiti", "Songti SC"), size: 12pt, weight: "bold")[#it]]
-#show heading.where(level: 3): it => block(above: 0.8em, below: 0.35em)[#text(font: ("Heiti SC", "STHeiti", "Songti SC"), size: 12pt, weight: "bold")[#it]]
 #show figure.caption: it => align(center)[#text(size: 12pt, weight: "bold")[#it]]
 
 #let song = (body) => text(font: ("Songti SC", "STSong"), body)
 #let hei = (body) => text(font: ("Heiti SC", "STHeiti", "Songti SC"), weight: "bold", body)
 #let kai = (body) => text(font: ("Kaiti SC", "STKaiti", "Songti SC"), body)
-#let tight-title(body, size: 16pt) = align(center)[#text(font: ("Heiti SC", "STHeiti", "Songti SC"), size: size, weight: "bold")[#body]]
-#let keywords-cn(body) = block(above: 0.65em)[
-  #set par(first-line-indent: 0pt)
-  #text(font: ("Heiti SC", "STHeiti", "Songti SC"), weight: "bold")[关键词：]#body
-]
+#let tight-title(body, size: 22pt) = jindi-paper-title(body)
+#let keywords-cn(body) = jindi-keywords(body)
 #let running-header = [
   #align(center)[#text(size: 10.5pt)[数学建模竞赛论文]]
   #v(-0.45em)
@@ -34,7 +22,6 @@
 }
 #let references-cn() = [
 #heading(level: 1, numbering: none, outlined: false)[参考文献]
-#set par(first-line-indent: 0pt)
 #include("references.typ")
 ]
 #let appendix-cn(file: "sections/A_code.typ") = {
@@ -75,19 +62,15 @@
 }
 
 #v(1.85cm)
-#tight-title([[论文标题]], size: 16pt)
+#tight-title([[论文标题]], size: 22pt)
 
 #v(2.25cm)
-#align(center)[#hei([摘 #h(2em) 要])]
+#jindi-abstract-title()
 #v(0.6em)
 [摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论]
 #keywords-cn([[关键词1]；[关键词2]；[关键词3]])
 
 #pagebreak()
-#set page(
-  numbering: "1",
-    footer: context align(center)[#counter(page).display("1")],
-)
 #toc-page()
 
 #include("sections/1_restatement.typ")
@@ -101,4 +84,3 @@
 
 #references-cn()
 #appendix-cn()
-

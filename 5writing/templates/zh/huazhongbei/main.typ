@@ -1,6 +1,7 @@
-﻿#set document(title: "[论文标题]", author: ())
+#include("jindibei-style.typ")
+#set document(title: "[论文标题]", author: ())
 
-#let song-font = ("SimSun", "Songti SC", "STSong", "Times New Roman")
+#let song-font = jindi-kai-font
 #let kai-font = ("KaiTi", "Kaiti SC", "STKaiti", "SimSun")
 #let hei-font = ("Heiti SC", "STHeiti", "SimSun", "Songti SC")
 #let code-font = ("Courier New", "Menlo")
@@ -16,25 +17,9 @@
   }
 }
 
-#set page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 25mm, right: 25mm),
-  numbering: "1",
-)
-#set text(font: song-font, size: 12pt, lang: "zh")
-#set par(first-line-indent: (amount: 2em, all: true), justify: true, leading: 1.02em, spacing: 0.65em)
 #set enum(numbering: "1.")
 #set heading(numbering: cn-heading-numbering)
 #set math.equation(numbering: "(1)")
-#show heading.where(level: 1): it => block(width: 100%, above: 1.35em, below: 1.0em)[
-  #align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[#it]]
-]
-#show heading.where(level: 2): it => block(above: 0.95em, below: 0.55em)[
-  #text(font: hei-font, size: 12pt, weight: "bold")[#it]
-]
-#show heading.where(level: 3): it => block(above: 0.75em, below: 0.45em)[
-  #text(font: hei-font, size: 12pt, weight: "bold")[#it]
-]
 #show raw.where(block: true): it => block(
   inset: (x: 0.7em, y: 0.55em),
   stroke: 0.9pt + rgb("#cfcfcf"),
@@ -43,16 +28,13 @@
 )[#text(font: code-font, size: 9pt)[#it]]
 
 #let abstract-page() = {
-  align(center)[#text(font: hei-font, size: 15pt, weight: "bold")[[论文标题]]]
+  align(center)[#text(font: jindi-kai-font, size: 22pt, weight: "bold")[[论文标题]]]
   v(1.4em)
-  align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[摘要]]
+  align(center)[#text(font: jindi-yahei-font, size: 10.5pt, weight: "bold")[摘要]]
   v(0.8em)
   align(center)[[中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论]]
   v(0.75em)
-  block[
-    #set par(first-line-indent: 0pt)
-    #text(font: hei-font, weight: "bold")[关键字：] [关键词1] #h(1em) [关键词2] #h(1em) [关键词3]
-  ]
+  jindi-keywords([关键词1；关键词2；关键词3])
   pagebreak()
 }
 
@@ -148,9 +130,8 @@
 #include("sections/9_evaluation.typ")
 
 #pagebreak()
-#align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[参考文献]]
+#align(center)[#text(font: jindi-hei-font, size: 18pt, weight: "bold")[参考文献]]
 
 #v(1.45em)
 #align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[附录 A #h(1em) 核心代码]]
 #include("sections/A_code.typ")
-

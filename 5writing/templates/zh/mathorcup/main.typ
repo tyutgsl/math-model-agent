@@ -1,6 +1,7 @@
-﻿#set document(title: "[论文标题]", author: ())
+#include("jindibei-style.typ")
+#set document(title: "[论文标题]", author: ())
 
-#let song-font = ("SimSun", "Songti SC", "STSong", "Times New Roman")
+#let song-font = jindi-kai-font
 #let hei-font = ("SimHei", "Heiti SC", "STHeiti", "SimSun", "Songti SC")
 #let code-font = ("Courier New", "Menlo")
 
@@ -15,26 +16,10 @@
   }
 }
 
-#set page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 25mm, right: 25mm),
-  numbering: none,
-)
-#set text(font: song-font, size: 12pt, lang: "zh")
-#set par(first-line-indent: (amount: 2em, all: true), justify: true, leading: 1.2em, spacing: 0.65em)
 #set enum(numbering: "1.")
 #set heading(numbering: cn-heading-numbering)
 #set math.equation(numbering: "(1)")
 
-#show heading.where(level: 1): it => block(width: 100%, above: 1.25em, below: 1.05em)[
-  #align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[#it]]
-]
-#show heading.where(level: 2): it => block(above: 0.9em, below: 0.55em)[
-  #text(font: hei-font, size: 12pt, weight: "bold")[#it]
-]
-#show heading.where(level: 3): it => block(above: 0.65em, below: 0.4em)[
-  #text(font: hei-font, size: 12pt, weight: "bold")[#it]
-]
 #show raw.where(block: true): it => block(width: 100%)[#text(font: code-font, size: 10pt)[#it]]
 
 #let front-page() = {
@@ -53,16 +38,13 @@
   v(1.05cm)
   line(length: 100%, stroke: 1.5pt)
   v(1.15cm)
-  align(center)[#text(size: 14pt)[[论文标题]]]
+  jindi-paper-title([论文标题])
   v(0.25em)
-  align(center)[摘要]
+  jindi-abstract-title()
   v(0.55em)
   align(center)[[中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论，400-600字]]
   v(1.15em)
-  block[
-    #set par(first-line-indent: 0pt)
-    关键词： [关键词1]；[关键词2]；[关键词3]
-  ]
+  jindi-keywords([关键词1；关键词2；关键词3])
   pagebreak()
 }
 
@@ -142,15 +124,6 @@
 
 #front-page()
 #toc-page()
-
-#set page(
-  paper: "a4",
-  margin: (top: 25mm, bottom: 25mm, left: 25mm, right: 25mm),
-  numbering: none,
-  footer: context align(center)[第 #counter(page).display() 页  共 4 页],
-)
-#counter(page).update(1)
-
 #include("sections/1_restatement.typ")
 #include("sections/2_analysis.typ")
 #include("sections/3_assumptions.typ")
@@ -161,8 +134,7 @@
 #include("sections/7_problem3.typ")
 #include("sections/8_evaluation.typ")
 
-#align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[参考文献]]
+#align(center)[#text(font: jindi-hei-font, size: 18pt, weight: "bold")[参考文献]]
 #align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[附 #h(1em) 录]]
 #pagebreak()
 #include("sections/A_code.typ")
-

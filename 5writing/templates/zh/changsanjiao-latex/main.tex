@@ -1,9 +1,8 @@
-﻿% !TEX program = xelatex
+% !TEX program = xelatex
 % =============================================================================
 %  长三角高校数学建模竞赛 LaTeX 模板
 %  对应 Typst 模板 zh/changsanjiao/main.typ 的全部功能。
 %
-%  字体依赖（正文宋体 12pt / 标题加粗 / 英文数字 Times New Roman）：
 %    - 规范字体：SimSun（宋体）、SimHei（黑体）、KaiTi（楷体）。
 %    - 本模板默认使用 ctex 的 fontset=windows，在 macOS 上自动选用同族等价字体
 %      Songti SC / Heiti SC / Kaiti SC，确保开箱即用。
@@ -14,9 +13,6 @@
 % =============================================================================
 \documentclass[fontset=windows, 12pt, a4paper]{ctexart}
 
-% ---------- 页面：A4，上下左右 2.5cm ----------
-\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
-
 % ---------- 数学 ----------
 \usepackage{amsmath}
 
@@ -25,10 +21,6 @@
 \IfFontExistsTF{Menlo}{\setmonofont{Menlo}}{}
 
 % ---------- 正文：12pt，首行缩进 2em，两端对齐，行距 0.9em ----------
-% 0.9em 行距 => 行高 = 1.9 * 字号，\linespread 因子 ≈ 1.583
-\linespread{1.583}
-\setlength{\parindent}{2em}
-
 % ---------- 标题编号（\ctexset 配置） ----------
 % 一级标题用中文数字“一、二、三、”，二级及以下用 1.1 / 1.1.1
 \ctexset{
@@ -40,18 +32,6 @@
 % ---------- 标题格式（titlesec 配置） ----------
 % 对应 Typst：一级 14pt 居中黑体加粗，二级 12pt 黑体加粗，三级 10.5pt 黑体加粗
 \usepackage{titlesec}
-\titleformat{\section}
-  {\centering\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\chinese{section}、}{1em}{}
-\titleformat{\subsection}
-  {\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\arabic{section}.\arabic{subsection}}{1em}{}
-\titleformat{\subsubsection}
-  {\fontsize{10.5pt}{12.6pt}\heiti\bfseries}
-  {\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}{1em}{}
-\titlespacing{\section}       {0pt}{1.4em}{0.85em}
-\titlespacing{\subsection}    {0pt}{0.9em}{0.55em}
-\titlespacing{\subsubsection} {0pt}{0.7em}{0.4em}
 
 % ---------- 目录（tocloft 点线引导） ----------
 \usepackage{tocloft}
@@ -80,8 +60,6 @@
 }
 
 % ---------- 页码：长三角杯正文不显示页码 ----------
-\pagestyle{empty}
-
 % ---------- 封面信息 ----------
 \newcommand{\teamnumber}{[队伍编号]}
 \newcommand{\problemid}{[A/B/C]}
@@ -127,11 +105,11 @@
   \end{center}
 }
 
-\begin{document}
+\\input{jindibei-style.tex}
+
+\\begin{document}
 
 % ---------- 封面（不编号、不显示页码） ----------
-\thispagestyle{empty}
-
 \vspace*{-1.5cm}
 \begin{center}
   \fbox{%
@@ -152,7 +130,7 @@
 \vspace{2em}
 
 \begin{center}
-  {\fontsize{15.75pt}{19pt}\heiti\bfseries 题\hspace{1em}目：\underline{\hspace{0.3em}论文标题\hspace{0.3em}}}
+  {\fontsize{22pt}{33pt}\selectfont\kaishu\bfseries 题\hspace{1em}目：\underline{\hspace{0.3em}论文标题\hspace{0.3em}}}
 \end{center}
 
 \vspace{0.6em}

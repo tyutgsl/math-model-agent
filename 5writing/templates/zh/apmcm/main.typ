@@ -1,4 +1,5 @@
-﻿#let paper-title = "[Paper Title]"
+#include("jindibei-style.typ")
+#let paper-title = "[Paper Title]"
 #let problem-chosen = [A/B/C]
 #let team-number = [Team Number]
 #let school-name = [School Name]
@@ -44,56 +45,11 @@
 }
 
 #set document(title: paper-title, author: ())
-#set page(
-  paper: "a4",
-  margin: (top: 25.4mm, bottom: 25.4mm, left: 31.8mm, right: 31.8mm),
-  header-ascent: 42%,
-  footer-descent: 45%,
-  header: context {
-    if counter(page).get().first() > 1 {
-      stack(
-        spacing: 2pt,
-        grid(
-          columns: (1fr, 1fr),
-          text(size: 10pt)[#apmcm-header-mark()],
-          align(right)[#text(size: 10pt)[#apmcm-header-mark()]],
-        ),
-        line(length: 100%, stroke: 0.45pt),
-      )
-    }
-  },
-  footer: context {
-    if counter(page).get().first() > 1 {
-      align(center)[#text(size: 10pt)[#counter(page).display("1")]]
-    }
-  },
-)
-#set text(font: ("Times New Roman", "Times", "Songti SC", "STSong", "New Computer Modern"), size: 12pt, lang: "zh")
-#set par(first-line-indent: (amount: 2em, all: true), justify: true, leading: 0.58em)
 #set enum(numbering: "1.")
 #set figure(supplement: [Figure])
 #set table(stroke: 0.5pt, inset: (x: 5pt, y: 3pt))
 #set heading(numbering: apmcm-heading-numbering)
 
-#show heading.where(level: 1): it => block(width: 100%, above: 1.25em, below: 0.8em)[
-  #align(center)[
-    #text(size: 17pt, weight: "bold")[
-      #context {
-        if apmcm-appendix-mode.get() {
-          it
-        } else {
-          [#counter(heading).display("I.")#h(0.5em)#it.body]
-        }
-      }
-    ]
-  ]
-]
-#show heading.where(level: 2): it => block(above: 1em, below: 0.45em)[
-  #text(size: 12pt, weight: "bold")[#it]
-]
-#show heading.where(level: 3): it => block(above: 0.8em, below: 0.35em)[
-  #text(size: 12pt, weight: "bold", style: "italic")[#it]
-]
 #show figure.caption: it => text(size: 10pt, weight: "bold")[#it]
 
 #let line-field(body, width: 100%) = box(

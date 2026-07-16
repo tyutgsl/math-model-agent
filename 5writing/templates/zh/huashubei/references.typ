@@ -1,3 +1,5 @@
+#set text(font: jindi-kai-font, size: 12pt, lang: "zh")
+#set par(first-line-indent: 0pt, justify: false, leading: 0.5em, spacing: 0pt)
 // 参考文献条目。main.typ 中 references-section() 会渲染"参考文献"标题，
 // 所以本文件不要再写标题。
 

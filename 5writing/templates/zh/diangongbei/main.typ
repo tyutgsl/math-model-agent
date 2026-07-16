@@ -1,12 +1,12 @@
-﻿
+#include("jindibei-style.typ")
 // Compile with: typst compile --font-path fonts main.typ main.pdf
 
 #let paper-title = "[论文题目]"
 #let team-number = "[报名序号]"
 #let problem-id = "[A/B]"
 
-#let body-font = ("Times New Roman", "Songti SC", "STSong")
-#let song-font = ("Songti SC", "STSong", "Times New Roman")
+#let body-font = jindi-kai-font
+#let song-font = jindi-kai-font
 #let hei-font = ("Heiti SC", "STHeiti", "Songti SC", "STSong")
 
 #let cn-numbering(..nums) = {
@@ -21,24 +21,10 @@
 }
 
 #set document(title: paper-title, author: ())
-#set page(
-  paper: "a4",
-  margin: (top: 2.5cm, bottom: 2.5cm, left: 2.5cm, right: 2.5cm),
-  numbering: none,
-)
-#set text(font: body-font, size: 12pt, lang: "zh")
-#set par(first-line-indent: (amount: 2em, all: true), justify: true, leading: 0.82em, spacing: 0.35em)
 #set heading(numbering: cn-numbering)
 #set enum(numbering: "1.")
 #set table(inset: (x: 0.75em, y: 0.35em), stroke: 0.6pt)
 
-#show heading.where(level: 1): set align(center)
-#show heading.where(level: 1): set text(size: 12pt, weight: "bold")
-#show heading.where(level: 1): set block(above: 1.25em, below: 0.85em)
-#show heading.where(level: 2): set text(size: 12pt, weight: "bold")
-#show heading.where(level: 2): set block(above: 0.95em, below: 0.45em)
-#show heading.where(level: 3): set text(size: 12pt, weight: "bold")
-#show heading.where(level: 3): set block(above: 0.75em, below: 0.35em)
 #show figure.caption: set text(size: 12pt)
 #show raw: set text(font: ("Ubuntu Mono", "Menlo", "Courier New"), size: 9.2pt)
 #show raw.where(block: true): set block(
@@ -60,16 +46,13 @@
 }
 
 #let abstract-page() = {
-  align(center)[#title-font(paper-title, size: 14pt)]
+  jindi-paper-title(paper-title)
   v(1.2em)
-  align(center)[#hei([摘 #h(1.7em) 要])]
+  jindi-abstract-title()
   v(1.1em)
   [中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论]
   v(0.65em)
-  block[
-    #set par(first-line-indent: 0pt)
-    #hei([关键词:]) [关键词1] #h(1.5em) [关键词2] #h(1.5em) [关键词3]
-  ]
+  jindi-keywords([关键词1；关键词2；关键词3])
 }
 
 #let toc-page() = {
@@ -119,8 +102,6 @@
 #cover-page()
 
 #pagebreak()
-#set page(numbering: "1", footer: footer-page)
-#counter(page).update(1)
 #abstract-page()
 
 #pagebreak()
@@ -138,4 +119,3 @@
 #references-cn()
 #pagebreak()
 #appendices()
-

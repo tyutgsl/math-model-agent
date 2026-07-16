@@ -1,6 +1,7 @@
-﻿#set document(title: "论文的题目（三号黑体）", author: ())
+#include("jindibei-style.typ")
+#set document(title: "论文的题目（三号黑体）", author: ())
 
-#let song-font = ("Songti SC", "STSong", "Times New Roman")
+#let song-font = jindi-kai-font
 #let hei-font = ("Heiti SC", "STHeiti", "Songti SC")
 #let mono-font = ("Ubuntu Mono", "Courier New")
 #let red-note(body) = body
@@ -47,18 +48,6 @@
   ]
 }
 
-#set page(
-  paper: "a4",
-  margin: (top: 25.4mm, bottom: 25.4mm, left: 25mm, right: 25mm),
-  numbering: none,
-)
-#set text(font: song-font, size: 12pt, lang: "zh")
-#set par(
-  first-line-indent: 2em,
-  justify: true,
-  leading: 0.83em,
-  spacing: 0.12em,
-)
 #set enum(numbering: "1.", spacing: 0.18em)
 #show figure.caption: it => align(center)[#text(size: 12pt, weight: "bold")[#it]]
 
@@ -75,74 +64,29 @@
   column-gutter: 18pt,
   [#hei([题 #h(1.2em) 目], size: 14pt)],
   [
-    #align(center)[#hei([论文的题目（三号黑体）], size: 16pt)]
+    #jindi-paper-title([论文题目])
     #line(length: 100%, stroke: 1.1pt)
   ],
 )
 
 #v(14mm)
-#align(center)[#hei([摘 #h(2em) 要], size: 15pt)]
+#jindi-abstract-title()
 
 #v(9mm)
-#set text(size: 11.2pt)
-#set par(
-  first-line-indent: 2em,
-  justify: true,
-  leading: 1.02em,
-  spacing: 0.46em,
-)
-
 [中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论]
 
 #v(1.4em)
-#par(first-line-indent: 0pt)[
-  #hei([关键词：], size: 12pt)关键词1；关键词2；关键词3
-]
+#jindi-keywords([关键词1；关键词2；关键词3])
 
 #pagebreak()
 
-#set page(numbering: none)
 #align(center)[#v(22mm)#text(size: 18pt, font: hei-font, weight: "bold")[目录]]
 #v(1.5em)
 #outline(title: none, depth: 3)
 
 #pagebreak()
-#counter(page).update(1)
-#set page(
-  paper: "a4",
-  margin: (top: 25.4mm, bottom: 25.4mm, left: 25mm, right: 25mm),
-  numbering: "1",
-  header: [
-    #grid(
-      columns: (1fr, auto),
-      align: (left, right),
-      [#text(
-        size: 10pt,
-      )[Team \# 2024000000001 ]],
-      [#text(size: 10pt)[Page #context counter(page).display() of ??]],
-    )
-    #line(length: 100%, stroke: 0.45pt)
-  ],
-  footer: align(center)[#text(size: 9pt)[#context counter(page).display()]],
-)
-#set text(font: song-font, size: 12pt, lang: "zh")
-#set par(
-  first-line-indent: (amount: 2em, all: true),
-  justify: true,
-  leading: 1.24em,
-  spacing: 0.42em,
-)
 #set heading(numbering: cn-heading-number)
 #set enum(numbering: "1.", spacing: 0.72em)
-#show heading.where(level: 1): it => block(above: 1.35em, below: 0.82em)[
-  #text(font: hei-font, size: 15pt, weight: "bold")[#it]
-]
-#show heading.where(level: 2): it => block(above: 1.08em, below: 0.82em)[
-  #text(font: song-font, size: 15pt, weight: "bold")[#it]
-]
-#show heading.where(level: 3): it => block(above: 0.92em, below: 0.62em)[
-  #text(font: song-font, size: 13.5pt, weight: "bold")[#it]
-]
 
 = 问题重述
 == 引言
@@ -393,7 +337,6 @@ $
 
 = 参考文献
 
-#set par(first-line-indent: 0pt, leading: 0.65em)
 [1] 作者一. 论文题目一[D]. 学科名称，年份.
 
 [2] 作者二等. 书名[M]. 出版地：出版社，年份.
@@ -420,9 +363,6 @@ $
 
 = 附录
 
-#set text(font: song-font, size: 11pt)
-#set par(first-line-indent: 0pt, leading: 0.5em)
-
 ```matlab
 v = 60;
 tmin = 2.5;
@@ -441,8 +381,6 @@ int main() {
 ```
 
 #pagebreak()
-#set text(font: song-font, size: 12pt)
-#set par(first-line-indent: 0pt)
 #align(left)[#hei([数据表格], size: 16pt)]
 #v(0.35em)
 
@@ -455,4 +393,3 @@ int main() {
   [2], [11.9], [9.1], [0.58], [B],
   [3], [13.2], [8.4], [0.71], [C],
 )
-

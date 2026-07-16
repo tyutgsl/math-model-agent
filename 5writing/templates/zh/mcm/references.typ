@@ -1,3 +1,5 @@
+#set text(font: jindi-kai-font, size: 12pt, lang: "zh")
+#set par(first-line-indent: 0pt, justify: false, leading: 0.5em, spacing: 0pt)
 // References. Note: main.typ's `references-en()` wrapper already provides
 // the `= References` heading, so this file must NOT include a level-1 heading.
 

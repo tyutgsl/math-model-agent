@@ -1,8 +1,9 @@
-﻿#set document(title: "[论文标题]", author: ())
-#let song-font = ("Songti SC", "STSong", "Times New Roman")
+#include("jindibei-style.typ")
+#set document(title: "[论文标题]", author: ())
+#let song-font = jindi-kai-font
 #let hei-font = ("Heiti SC", "STHeiti", "Songti SC")
 #let kai-font = ("Kaiti SC", "STKaiti", "Songti SC")
-#let title-font = ("FZXiaoBiaoSong-B05S", "Songti SC", "STSong")
+#let title-font = jindi-kai-font
 #let fang-font = ("FangSong_GB2312", "STFangsong", "Songti SC")
 #let cn-numbering(..nums) = {
   let ns = nums.pos()
@@ -14,29 +15,12 @@
     numbering("1.", ns.at(2))
   }
 }
-#set page(
-  paper: "a4",
-  margin: (top: 2.54cm, bottom: 2.54cm, left: 3.17cm, right: 3.17cm),
-  numbering: none,
-)
-#set text(font: song-font, size: 10.5pt, lang: "zh")
-#set par(
-  first-line-indent: (amount: 2em, all: true),
-  justify: true,
-  leading: 1.05em,
-  spacing: 0.35em,
-)
 #set heading(numbering: cn-numbering)
 #set enum(numbering: "1.", spacing: 0.48em)
-#show heading.where(level: 1): it => block(above: 1.2em, below: 0.42em)[#align(
-  left,
-)[#text(font: hei-font, size: 15pt, weight: "bold")[#it]]]
-#show heading.where(level: 2): it => block(above: 0.9em, below: 0.65em, inset: (
   left: 2em,
 ))[
   #text(font: kai-font, size: 14pt)[#it]
 ]
-#show heading.where(level: 3): it => block(above: 0.8em, below: 0.48em, inset: (
   left: 2em,
 ))[
   #text(font: song-font, size: 10.5pt, weight: "bold")[#it]
@@ -51,15 +35,12 @@
   #v(-0.15em)
   #line(length: 100%, stroke: 0.55pt)
 ]
-#let tight-title(body, size: 16pt) = align(center)[#text(
+#let tight-title(body, size: 22pt) = align(center)[#text(
   font: title-font,
   size: size,
   weight: "bold",
 )[#body]]
-#let keywords-cn(body) = block(above: 0.85em)[#text(
-    font: hei-font,
-    weight: "bold",
-  )[关键词：]#body]
+#let keywords-cn(body) = jindi-keywords(body)
 #let numbered-page() = {
   pagebreak()
 }
@@ -165,13 +146,9 @@
 ]
 
 #numbered-page()
-#set page(
-  numbering: "1",
-  footer: align(center)[#text(size: 10.5pt)[#context counter(page).display()]],
-)
-#align(center)[#text(font: title-font, size: 15pt, weight: "bold")[[论文标题]]]
+#align(center)[#text(font: jindi-kai-font, size: 22pt, weight: "bold")[[论文标题]]]
 #v(1.0em)
-#align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[摘要]]
+#align(center)[#text(font: jindi-yahei-font, size: 10.5pt, weight: "bold")[摘要]]
 #v(0.4em)
 [中文摘要内容：500-700字]
 #keywords-cn([[关键词1]；[关键词2]；[关键词3]；[关键词4]；[关键词5]])
@@ -192,7 +169,6 @@
   weight: "bold",
 )[表格与插图清单]]
 #v(1em)
-#set par(first-line-indent: 0pt, leading: 1.15em, spacing: 0.35em)
 表1.解释变量定义及其与居民消费的关系
 
 表2.KMO和Bartlett球形检验结果
@@ -217,13 +193,7 @@
 #pagebreak()
 
 #counter(heading).update(0)
-#set par(
-  first-line-indent: (amount: 2em, all: true),
-  justify: true,
-  leading: 1.05em,
-  spacing: 0.35em,
-)
-#align(center)[#text(font: title-font, size: 15pt, weight: "bold")[[论文标题]]]
+#align(center)[#text(font: jindi-kai-font, size: 22pt, weight: "bold")[[论文标题]]]
 #v(0.8em)
 
 #include "sections/1_introduction.typ"
@@ -244,4 +214,3 @@
 #align(center)[#text(font: hei-font, size: 12pt, weight: "bold")[致谢]]
 #v(0.8em)
 [致谢内容]
-

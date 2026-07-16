@@ -1,9 +1,8 @@
-﻿% !TEX program = xelatex
+% !TEX program = xelatex
 % =============================================================================
 %  华数杯数学建模竞赛 LaTeX 模板
 %  对应 Typst 模板 zh/huashubei/main.typ 的全部功能。
 %
-%  字体依赖（正文宋体 12pt / 标题加粗 / 英文数字 Times New Roman）：
 %    - 规范字体：SimSun（宋体）、SimHei（黑体）、KaiTi（楷体）。
 %    - 本模板默认使用 ctex 的 fontset=windows，在 macOS 上自动选用同族等价字体
 %      Songti SC / Heiti SC / Kaiti SC，确保开箱即用。
@@ -14,9 +13,6 @@
 % =============================================================================
 \documentclass[fontset=windows, 12pt, a4paper]{ctexart}
 
-% ---------- 页面：A4，上下左右 2.5cm ----------
-\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
-
 % ---------- 数学 ----------
 \usepackage{amsmath}
 
@@ -25,10 +21,6 @@
 \IfFontExistsTF{Menlo}{\setmonofont{Menlo}}{}
 
 % ---------- 正文：12pt，首行缩进 2em，两端对齐，行距 0.92em ----------
-% 0.92em 行距 => 行高 = 1.92 * 字号，\linespread 因子 ≈ 1.6
-\linespread{1.6}
-\setlength{\parindent}{2em}
-
 % ---------- 标题编号（\ctexset 配置） ----------
 % 一级标题用中文数字“一、二、三、”，二级及以下用 1.1 / 1.1.1
 \ctexset{
@@ -40,18 +32,6 @@
 % ---------- 标题格式（titlesec 配置） ----------
 % 对应 Typst：一级 14pt 居中黑体加粗，二级 12pt 黑体加粗，三级 12pt 黑体加粗
 \usepackage{titlesec}
-\titleformat{\section}
-  {\centering\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\chinese{section}、}{1em}{}
-\titleformat{\subsection}
-  {\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\arabic{section}.\arabic{subsection}}{1em}{}
-\titleformat{\subsubsection}
-  {\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}{1em}{}
-\titlespacing{\section}       {0pt}{1.52em}{1.15em}
-\titlespacing{\subsection}    {0pt}{1.18em}{1.18em}
-\titlespacing{\subsubsection} {0pt}{0.9em}{0.75em}
 
 % ---------- 列表（enumitem）：对应 Typst enum 编号“1、 2、”，缩进 2em ----------
 \usepackage{enumitem}
@@ -104,11 +84,13 @@
   \end{center}
 }
 
-\begin{document}
+\\input{jindibei-style.tex}
+
+\\begin{document}
 
 % ---------- 标题与摘要页（页码从 1 开始） ----------
 \begin{center}
-  {\fontsize{15pt}{18pt}\heiti\bfseries 论文标题}
+  {\fontsize{22pt}{33pt}\selectfont\kaishu\bfseries 论文标题}
 \end{center}
 \vspace{0.85em}
 \begin{center}
@@ -119,7 +101,7 @@
 中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论
 
 \vspace{0.65em}
-\noindent{\heiti\bfseries 关键词：}关键词1、关键词2、关键词3
+\noindent{\fontsize{12pt}{18pt}\selectfont\heiti\bfseries 关键词：关键词1、关键词2、关键词3}\par
 
 \newpage
 

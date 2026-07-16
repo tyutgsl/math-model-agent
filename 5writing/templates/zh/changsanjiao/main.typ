@@ -1,11 +1,12 @@
-﻿#let paper-title = "[论文标题]"
+#include("jindibei-style.typ")
+#let paper-title = "[论文标题]"
 #let team-number = "[队伍编号]"
 #let problem-id = "[A/B/C]"
 #let track-name = "[本科生/研究生]"
 #let current-year = str(datetime.today().year())
 
-#let body-font = ("Times New Roman", "SimSun", "NSimSun", "Songti SC", "STSong")
-#let song-font = ("SimSun", "NSimSun", "Songti SC", "STSong", "Times New Roman")
+#let body-font = jindi-kai-font
+#let song-font = jindi-kai-font
 #let hei-font = ("SimHei", "Heiti SC", "STHeiti", "SimSun")
 
 #let cn-numbering(..nums) = {
@@ -108,9 +109,7 @@
   v(2em)
   title-row()
   v(-0.36em)
-  align(center)[
-    #song-bold([摘#h(1em)要：], size: 15.75pt, stroke-width: 0.14pt)
-  ]
+  jindi-abstract-title()
   v(0.05em)
   block(inset: (x: 1cm))[
     [中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论]
@@ -147,7 +146,7 @@
 }
 
 #let references-cn() = block(above: 1.1em, below: 1.2em, width: 100%)[
-  #align(center)[#text(font: body-font, size: 12pt, weight: "bold")[参考文献]]
+  #align(center)[#text(font: jindi-hei-font, size: 18pt, weight: "bold")[参考文献]]
 ]
 
 #let appendix-cn(file: "sections/A_code.typ") = [
@@ -185,29 +184,12 @@
 }
 
 #set document(title: "[论文标题]", author: ())
-#set page(
-  paper: "a4",
-  margin: (top: 25.4mm, bottom: 25.4mm, left: 25mm, right: 25mm),
-  numbering: none,
-  footer: none,
-)
-#set text(font: body-font, size: 12pt, lang: "zh")
-#set par(first-line-indent: (amount: 2em, all: true), justify: true, leading: 0.9em, spacing: 0.65em)
 #set heading(numbering: cn-numbering)
 #set math.equation(numbering: "(1)")
 #set enum(numbering: "1.")
 #set figure(supplement: [图])
 #set table(stroke: 0.5pt, inset: (x: 5pt, y: 3pt))
 
-#show heading.where(level: 1): it => block(width: 100%, above: 1.4em, below: 0.85em)[
-  #align(center)[#text(font: body-font, size: 12pt, weight: "bold")[#it]]
-]
-#show heading.where(level: 2): it => block(above: 0.9em, below: 0.55em)[
-  #text(font: body-font, size: 12pt, weight: "bold")[#it]
-]
-#show heading.where(level: 3): it => block(above: 0.7em, below: 0.4em)[
-  #text(font: body-font, size: 10.5pt, weight: "bold")[#it]
-]
 #show figure.caption: it => text(font: body-font, size: 10.5pt)[#it]
 
 #cover-summary()
@@ -225,4 +207,3 @@
 #pagebreak()
 #references-cn()
 #appendix-cn()
-

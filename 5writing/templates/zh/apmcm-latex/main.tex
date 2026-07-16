@@ -1,9 +1,8 @@
-﻿% !TEX program = xelatex
+% !TEX program = xelatex
 % =============================================================================
 %  APMCM 亚太地区大学生数学建模竞赛 LaTeX 模板
 %  对应 Typst 模板 zh/apmcm/main.typ 的全部功能。
 %
-%  字体依赖（正文宋体 / 标题黑体）：
 %    - 规范字体：SimSun（宋体）、SimHei（黑体）、KaiTi（楷体）。
 %    - 本模板默认使用 ctex 的 fontset=windows，在 macOS 上自动选用同族等价字体
 %      Songti SC / Heiti SC / Kaiti SC，确保开箱即用。
@@ -13,8 +12,6 @@
 \documentclass[fontset=windows, 12pt, a4paper]{ctexart}
 
 % ---------- 页面：A4，上下 25.4mm，左右 31.8mm ----------
-\usepackage[a4paper, top=25.4mm, bottom=25.4mm, left=31.8mm, right=31.8mm]{geometry}
-
 % ---------- 数学 ----------
 \usepackage{amsmath}
 
@@ -23,9 +20,6 @@
 \IfFontExistsTF{Menlo}{\setmonofont{Menlo}}{}
 
 % ---------- 正文：12pt，首行缩进 2em，两端对齐 ----------
-\linespread{1.2}
-\setlength{\parindent}{2em}
-
 % ---------- 标题编号（APMCM 风格：I. / 1.1 / 1.1.1） ----------
 \ctexset{
   section/number       = \Roman{section},
@@ -35,18 +29,6 @@
 
 % ---------- 标题格式 ----------
 \usepackage{titlesec}
-\titleformat{\section}
-  {\centering\fontsize{17pt}{20.4pt}\bfseries}
-  {\Roman{section}.}{0.5em}{}
-\titleformat{\subsection}
-  {\fontsize{12pt}{14.4pt}\bfseries}
-  {\arabic{section}.\arabic{subsection}}{1em}{}
-\titleformat{\subsubsection}
-  {\fontsize{12pt}{14.4pt}\bfseries\itshape}
-  {\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}{1em}{}
-\titlespacing{\section}       {0pt}{1.25em}{0.8em}
-\titlespacing{\subsection}    {0pt}{1em}{0.45em}
-\titlespacing{\subsubsection} {0pt}{0.8em}{0.35em}
 
 % ---------- 目录 ----------
 \usepackage{tocloft}
@@ -78,11 +60,6 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small APMCM}
-\fancyhead[R]{\small Page \thepage}
-\renewcommand{\headrulewidth}{0.45pt}
-\fancyfoot[C]{\small \thepage}
-
 % ---------- 自定义命令 ----------
 \newcommand{\threelinetable}[4]{%
   \begin{center}
@@ -98,10 +75,11 @@
   \end{center}
 }
 
-\begin{document}
+\\input{jindibei-style.tex}
+
+\\begin{document}
 
 % ==================== Control Sheet ====================
-\thispagestyle{empty}
 \begin{center}
   {\fontsize{21pt}{25.2pt}\bfseries 2026 APMCM Control Sheet}
 \end{center}

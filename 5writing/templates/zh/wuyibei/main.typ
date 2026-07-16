@@ -1,23 +1,11 @@
-﻿#set document(title: "[论文标题]", author: ())
+#include("jindibei-style.typ")
+#set document(title: "[论文标题]", author: ())
 
-#let song-font = ("SimSun", "Songti SC", "STSong", "Times New Roman")
+#let song-font = jindi-kai-font
 #let hei-font = ("Heiti SC", "STHeiti", "SimSun")
 #let kai-font = ("KaiTi", "Kaiti SC", "STKaiti", "SimSun")
 #let code-font = ("YaHei Consolas Hybrid", "Monaco", "FiraCode Nerd Font")
 
-#set page(
-  paper: "a4",
-  margin: (top: 2.5cm, bottom: 2.5cm, left: 2.5cm, right: 2.5cm),
-  numbering: "1",
-  footer: align(center)[#context counter(page).display()],
-)
-#set text(font: song-font, size: 12pt, lang: "zh")
-#set par(
-  first-line-indent: (amount: 2em, all: true),
-  justify: true,
-  leading: 0.95em,
-  spacing: 0.75em,
-)
 #set enum(numbering: "1.", spacing: 0.78em)
 #show figure.caption: it => text(size: 10pt)[#it]
 
@@ -30,23 +18,16 @@
   }
 }
 #set heading(numbering: cn-numbering)
-#show heading.where(level: 1): it => block(
   width: 100%,
   above: 1.55em,
   below: 1.25em,
 )[
   #align(center)[#text(font: hei-font, size: 15.5pt, weight: "bold")[#it]]
 ]
-#show heading.where(level: 2): it => block(above: 1.18em, below: 0.95em)[
-  #text(font: hei-font, size: 13pt, weight: "bold")[#it]
-]
-#show heading.where(level: 3): it => block(above: 0.85em, below: 0.55em)[
-  #text(font: hei-font, size: 12pt, weight: "bold")[#it]
-]
 
 #let bold = body => text(font: hei-font, weight: "bold", body)
 #let center-title(body, size: 22pt) = align(center)[
-  #text(font: hei-font, size: size, weight: "bold")[#body]
+  #text(font: jindi-kai-font, size: size, weight: "bold")[#body]
 ]
 #let underline(width: 8cm) = box(width: width, baseline: -0.1em)[#line(
   length: 100%,
@@ -108,8 +89,6 @@
     ]
   ]
 }
-
-#counter(page).update(1)
 #center-title([五一数学建模竞赛])
 #v(0.72em)
 #center-title([承 #h(0.95em) 诺 #h(0.95em) 书], size: 18pt)
@@ -156,13 +135,9 @@
 #v(1em)
 #align(center)[#bold[题目：#filled-line([[论文标题]], width: 3.4cm)]]
 #v(1em)
-#block[#text(font: hei-font, weight: "bold", "关键词：") #text("[关键词1]")#h(
-    0.8em,
-  )#text("[关键词2]")#h(0.8em)#text("[关键词3]")#h(0.8em)#text("[关键词4]")#h(
-    0.8em,
-  )#text("[关键词5]")]
+#jindi-keywords([关键词1；关键词2；关键词3；关键词4；关键词5])
 #v(0.55em)
-#block[#bold[摘 #h(0.95em) 要：]]
+#jindi-abstract-title()
 
 [中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论。400-600字。每个子问题单独一段。]
 
@@ -374,4 +349,3 @@
   #code-line(13, [model.fit(X_train, y_train)])
   #code-line(14, [print(f'R2: {r2_score(y_test, model.predict(X_test)):.4f}')])
 ]
-

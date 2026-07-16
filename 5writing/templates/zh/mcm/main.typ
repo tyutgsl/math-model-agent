@@ -1,34 +1,14 @@
-﻿#set document(title: "[Paper Title]", author: ())
+#include("jindibei-style.typ")
+#set document(title: "[Paper Title]", author: ())
 
-#let serif-font = ("Times New Roman", "Times", "New Computer Modern")
+#let serif-font = jindi-kai-font
 #let sans-font = ("Arial", "Helvetica")
 #let code-font = ("Courier New", "Courier", "DejaVu Sans Mono")
 
-#set page(
-  paper: "a4",
-  margin: (top: 1in, bottom: 1in, left: 1in, right: 1in),
-  numbering: none,
-)
-#set text(font: serif-font, size: 12pt, lang: "en")
-#set par(
-  first-line-indent: 1.5em,
-  justify: true,
-  leading: 0.64em,
-  spacing: 0.5em,
-)
 #set enum(numbering: "1.", spacing: 0.52em)
 #set heading(numbering: "1.1")
 #set math.equation(numbering: "(1)")
 
-#show heading.where(level: 1): it => block(above: 1.0em, below: 0.75em)[
-  #text(size: 22pt, weight: "bold")[#it]
-]
-#show heading.where(level: 2): it => block(above: 0.75em, below: 0.62em)[
-  #text(size: 18pt, weight: "bold")[#it]
-]
-#show heading.where(level: 3): it => block(above: 0.55em, below: 0.38em)[
-  #text(size: 12pt, weight: "bold")[#it]
-]
 #show raw.where(block: true): it => block(width: 100%)[
   #line(length: 100%, stroke: 0.6pt)
   #text(font: code-font, size: 9pt)[#it]
@@ -177,15 +157,6 @@
 
 #summary-sheet()
 #title-page()
-
-#counter(page).update(1)
-#set page(
-  paper: "a4",
-  margin: (top: 1in, bottom: 1in, left: 1in, right: 1in),
-  numbering: none,
-  header: mcm-header,
-)
-
 #contents-page()
 
 #include "sections/1_introduction.typ"

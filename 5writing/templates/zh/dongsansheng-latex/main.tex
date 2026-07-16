@@ -1,9 +1,8 @@
-﻿% !TEX program = xelatex
+% !TEX program = xelatex
 % =============================================================================
 %  东三省（东北三省数学建模联赛）LaTeX 模板
 %  对应 Typst 模板 zh/dongsansheng/main.typ 的全部功能。
 %
-%  字体依赖（正文宋体 12pt / 标题加粗 / 英文数字 Times New Roman）：
 %    - 规范字体：SimSun（宋体）、SimHei（黑体）、KaiTi（楷体）。
 %    - 本模板默认使用 ctex 的 fontset=windows，在 macOS 上自动选用同族等价字体
 %      Songti SC / Heiti SC / Kaiti SC，确保开箱即用。
@@ -14,9 +13,6 @@
 % =============================================================================
 \documentclass[fontset=windows, 12pt, a4paper]{ctexart}
 
-% ---------- 页面：A4，上下左右 2.5cm ----------
-\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
-
 % ---------- 数学 ----------
 \usepackage{amsmath}
 
@@ -25,10 +21,6 @@
 \IfFontExistsTF{Menlo}{\setmonofont{Menlo}}{}
 
 % ---------- 正文：12pt，首行缩进 2em，两端对齐 ----------
-% typst leading 0.95em => \linespread ≈ (1+0.95)/1.2 ≈ 1.63
-\linespread{1.63}
-\setlength{\parindent}{2em}
-
 % ---------- 标题编号（\ctexset 配置） ----------
 % 一级标题用中文数字"一、二、"，二级及以下用 1.1 / 1.1.1
 \ctexset{
@@ -39,18 +31,6 @@
 
 % ---------- 标题格式（titlesec 配置） ----------
 \usepackage{titlesec}
-\titleformat{\section}
-  {\centering\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\chinese{section}、}{1em}{}
-\titleformat{\subsection}
-  {\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\arabic{section}.\arabic{subsection}}{1em}{}
-\titleformat{\subsubsection}
-  {\fontsize{12pt}{14.4pt}\heiti\bfseries}
-  {\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}{1em}{}
-\titlespacing{\section}       {0pt}{1.45em}{0.95em}
-\titlespacing{\subsection}    {0pt}{1.15em}{0.65em}
-\titlespacing{\subsubsection} {0pt}{0.95em}{0.55em}
 
 % ---------- 表格与代码 ----------
 \usepackage{booktabs}
@@ -72,19 +52,12 @@
 
 % ---------- 页眉横线 + 页脚页码（fancyhdr） ----------
 \usepackage{fancyhdr}
-\fancypagestyle{content}{%
-  \fancyhf{}
-  \fancyfoot[C]{\fontsize{9pt}{10.8pt}\thepage}
-  \renewcommand{\headrulewidth}{0pt}
-}
 \pagestyle{content}
 
 % ---------- 自定义命令（对应 Typst 函数） ----------
 % \coverpage：封面页，论文题目 + 组别 + 参赛队员信息 + 参赛学校
 \newcommand{\coverpage}{%
-  \thispagestyle{empty}%
-  \setcounter{page}{0}%
-  \vspace*{3.2cm}
+\vspace*{3.2cm}
 
   \noindent{\heiti\bfseries 论文题目：}\underline{\makebox[6.2cm]{\centering [A/B/C/D]}}
 
@@ -140,7 +113,9 @@
   \end{center}
 }
 
-\begin{document}
+\\input{jindibei-style.tex}
+
+\\begin{document}
 
 % 封面（不编号）
 \coverpage
