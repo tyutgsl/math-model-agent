@@ -34,6 +34,8 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, Agent, WebSearch, WebFetc
 - 参考文献标题使用一级标题；条目中文楷体、英文 Times New Roman、12pt、左对齐、无首行缩进、1.5 倍行距，按 `[1]`、`[2]` 连续编号。
 - 公式、图片、三线表和附录仍遵守本 skill 后续规则；若其文字样式未单独指定，继承正文样式。
 
+生成或修订 **Word** 论文中的三线表、正文行内数学、符号说明、行间公式与公式编号时，必须先读取 `references/word-three-line-table-and-equations.md`。正文、符号说明和公式中的同一数学对象必须复用相同的 Word 原生 `OMath` 线性代码，不得用普通文本或图片替代。优先复用 `scripts/word_table_equation_example.py` 与 `scripts/word_equations_finalize.ps1`；每次修改后必须用 Microsoft Word 导出 PDF 并逐页检查。
+
 样例中存在“样式定义与直接格式不一致”以及两位数页码被裁切的问题。本 skill 只复现其正确的视觉规范：首行缩进统一写入正文样式，页码使用原生页脚域/计数器完整显示，不复制造成故障的直接格式或浮动文本框。
 ## 模板族
 
@@ -423,13 +425,13 @@ xelatex main.tex && xelatex main.tex
 
 \usepackage{...}   % 宏包加载
 \usepackage{graphicx}   % 图片支持
-\\usepackage{booktabs}   % 三线表（表题在上，12pt 加粗）
+\\usepackage{booktabs}   % 三线表；题注位置以用户/官方模板为准
 \usepackage{amsmath,amssymb}   % 数学公式
 \usepackage{hyperref}   % 交叉引用（需两遍编译）
 ```
 
 ### 图表插入
-中文论文图题在图下方居中 12pt 加粗，表题在表上方居中 12pt 加粗；默认使用三线表，不使用竖线。
+中文论文图题在图下方居中 12pt 加粗。Word 默认表题在表格下方居中 12pt 加粗；若官方模板另有强制要求，以官方模板为准。默认使用三线表，不使用竖线。
 
 ```latex
 \begin{figure}[H]
@@ -442,7 +444,6 @@ xelatex main.tex && xelatex main.tex
 % 三线表
 \begin{table}[htbp]
   \centering
-  \caption{表注}
   \begin{tabular}{ccc}
     \toprule
     \textbf{列1} & \textbf{列2} & \textbf{列3} \\
@@ -450,6 +451,7 @@ xelatex main.tex && xelatex main.tex
     数据 & 数据 & 数据 \\
     \bottomrule
   \end{tabular}
+  \caption{表注}
 \end{table}
 ```
 
@@ -480,4 +482,3 @@ xelatex main.tex && xelatex main.tex
 \subsection{问题背景}
 \textbf{问题一：} xxx   % 对应 Typst 的 #strong
 ```
-
