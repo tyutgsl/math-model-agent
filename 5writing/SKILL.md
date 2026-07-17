@@ -1,6 +1,6 @@
 ---
 name: 5writing
-description: "数学建模竞赛论文撰写阶段，支持 Typst 和 LaTeX 双引擎。根据 ANALYSIS_MODELING_REPORT.md、RESULTS_REPORT.md 和 figures/*.pdf 选择比赛模板、排版引擎、组织章节，并在论文正文中按章节直接插入图表。"
+description: "数学建模竞赛论文撰写阶段，支持 Typst 和 LaTeX 双引擎。根据 ANALYSIS_MODELING_REPORT.md、RESULTS_REPORT.md 和 figures/*.pdf 选择比赛模板、排版引擎、组织章节，在正文中插入并交叉引用图表与参考文献，并单独交付论文实际使用的自绘图件。"
 allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, Agent, WebSearch, WebFetch
 ---
 
@@ -189,6 +189,12 @@ fig_pipeline.pdf -> 数据预处理/方法节
 
 英文论文使用英文图注。
 
+#### 图件交叉引用与交付硬闸门
+
+- 每幅进入论文的图必须同时具有图题、唯一标签和正文引用；Typst 使用 `<fig-key>` 与 `@fig-key`，LaTeX 使用 `\label{fig:key}` 与 `\ref{fig:key}`。禁止只插图不在正文解释，也禁止正文引用不存在的图。
+- 只把论文实际讨论的图放入正文；逐一核对图文件存在、标签唯一、引用可解析，并在图后用学术段落解释其结论。
+- 最终交付时除论文 PDF 外，必须把论文实际使用的自绘图单独交给用户：优先同时提供 PDF/SVG 矢量文件和 PNG 预览，并在最终回复中按论文图号列出可点击文件链接；不得只说“图片在论文里”。
+
 ### 步骤 4：撰写各节
 
 **以下章节文件名按所选引擎使用 `.typ`（Typst）或 `.tex`（LaTeX）扩展名。** 例如 Typst 引擎用 `1_restatement.typ`，LaTeX 引擎用 `1_restatement.tex`。文件名主体保持一致。
@@ -362,19 +368,17 @@ A_code.typ
 
 ### 步骤 5：参考文献
 
-只使用真实存在的参考文献。文件名按引擎选择：Typst 用 `paper/references.typ`，LaTeX 用 `paper/references.tex`。
+只使用真实存在且支持正文论述的参考文献。所有文献必须通过唯一引用键与正文建立可解析的交叉引用；禁止在正文手写 `[1]`、`[2]`，也禁止参考文献表中存在从未被正文引用的孤立条目。按正文首次引用顺序生成连续编号，并检查每个正文引用都有对应条目。
 
 **Typst 引擎**：
 
 ```typst
-#set enum(numbering: "[1]")
-#enum[
-  作者. 题名[J]. 期刊名, 年份, 卷(期): 页码.
-  Author. "Title." Journal or Conference, year.
-]
+相关方法已用于风险度量 @rockafellar2000。
+
+#bibliography("references.yml", title: [参考文献])
 ```
 
-正文上标引用：`相关研究已用于物流网络优化#super("[1]")。`
+使用 Hayagriva `references.yml` 或兼容的 BibLaTeX `.bib` 文件保存文献元数据，以 `@key` 在正文引用；不得用普通枚举和手写上标模拟文献交叉引用。若比赛要求上标或特定编号样式，使用 CSL 样式控制显示，不改变引用键机制。
 
 **LaTeX 引擎**：
 
@@ -386,6 +390,8 @@ A_code.typ
 ```
 
 正文引用用 `\cite{ref1}` 或 `\cite{ref1,ref2}`。
+
+完成文献表后必须运行交叉引用验收：LaTeX 至少编译两遍，Typst完整编译一次；扫描编译日志中的 `undefined citation`、`Citation ... undefined`、缺失键和重复键。任一引用未解析、任一文献未在正文出现或编号未稳定时，步骤 5 不得标记完成。
 
 ### 步骤 6：最后撰写摘要或总结
 
