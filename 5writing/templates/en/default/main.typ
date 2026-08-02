@@ -8,7 +8,7 @@
 #let team-number = "0000000"
 #let problem-chosen = "A"
 #let paper-title = "[Paper Title]"
-#let summary-placeholder = "Summary content -- THIS IS THE MOST IMPORTANT PART"
+#let summary-placeholder = "MMA-PLACEHOLDER:ABSTRACT"
 #let total-pages = "4"
 
 #let page-header = [

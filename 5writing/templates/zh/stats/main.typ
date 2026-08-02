@@ -150,7 +150,7 @@
 #v(1.0em)
 #align(center)[#text(font: jindi-yahei-font, size: 10.5pt, weight: "bold")[摘要]]
 #v(0.4em)
-[中文摘要内容：500-700字]
+[MMA-PLACEHOLDER:ABSTRACT]
 #keywords-cn([[关键词1]；[关键词2]；[关键词3]；[关键词4]；[关键词5]])
 
 #pagebreak()

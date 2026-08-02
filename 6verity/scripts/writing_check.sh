@@ -185,7 +185,16 @@ else
 fi
 export EXTRA_INTERNAL_TERMS_STR
 
-python3 - <<'PY'
+if command -v python3 >/dev/null 2>&1; then
+  PYTHON_BIN="python3"
+elif command -v python >/dev/null 2>&1; then
+  PYTHON_BIN="python"
+else
+  echo "ERROR: Python 3 is required for writing_check.sh" >&2
+  exit 2
+fi
+
+"$PYTHON_BIN" - <<'PY'
 import json
 import os
 import re
@@ -396,7 +405,10 @@ if problem_analysis and problem_analysis.exists():
 else:
     info("problem analysis file not supplied/found; skip subproblem count check")
 
-placeholder_re = re.compile(r"PLACEHOLDER|TODO|TBD|XXX|待补充|待续写|这里补|示例数据|待完善")
+placeholder_re = re.compile(
+    r"\[\[MMA-PLACEHOLDER:[A-Z0-9-]+\]\]|PLACEHOLDER|TODO|TBD|XXX|"
+    r"待补充|待续写|这里补|示例数据|待完善|在此处"
+)
 default_internal_terms = [
     "RESULTS_REPORT",
     "ANALYSIS_MODELING_REPORT.md",
@@ -498,6 +510,32 @@ for path in typ_files:
                 warn(f"many figures but little surrounding prose: {path.name}")
 
 paper_text = "\n".join(combined)
+
+# Auditable route-comparison limit. Authors place these markers in comments so
+# they do not affect rendering. When a three-route analysis is present, each
+# marked subproblem must have exactly one table marker and one paragraph marker.
+comparison_table_ids = re.findall(r"MMA-COMPARISON-TABLE:(Q[0-9]+)", paper_text, re.I)
+comparison_paragraph_ids = re.findall(r"MMA-COMPARISON-PARAGRAPH:(Q[0-9]+)", paper_text, re.I)
+comparison_ids = sorted(set(item.upper() for item in comparison_table_ids + comparison_paragraph_ids))
+evidence_text = ""
+if problem_analysis and problem_analysis.exists():
+    evidence_text += read(problem_analysis)
+if results_file and results_file.exists():
+    evidence_text += "\n" + read(results_file)
+requires_route_comparison = bool(re.search(r"三条.{0,12}(?:组合链|路线)|three.{0,12}(?:chains|routes)", evidence_text, re.I))
+
+if requires_route_comparison and not comparison_ids:
+    fail("three-route evidence exists but no MMA comparison markers were found")
+for comparison_id in comparison_ids:
+    table_count = sum(item.upper() == comparison_id for item in comparison_table_ids)
+    paragraph_count = sum(item.upper() == comparison_id for item in comparison_paragraph_ids)
+    if table_count != 1 or paragraph_count != 1:
+        fail(
+            f"{comparison_id} must have exactly one comparison table marker and one "
+            f"comparison paragraph marker (table={table_count}, paragraph={paragraph_count})"
+        )
+    else:
+        info(f"{comparison_id} comparison limit markers: table=1, paragraph=1")
 
 if section_titles:
     info("section title order:")

@@ -115,4 +115,3 @@
 #heading(level: 1, numbering: none, outlined: false)[参考文献]
 #include("references.typ")
 #include("sections/A_code.typ")
-

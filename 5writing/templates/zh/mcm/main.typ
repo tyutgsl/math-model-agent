@@ -15,7 +15,7 @@
   #line(length: 100%, stroke: 0.6pt)
 ]
 
-#let summary-text = [Summary: problem overview + methods for each sub-problem + key numerical results + conclusions, 300-500 words]
+#let summary-text = [MMA-PLACEHOLDER:ABSTRACT]
 #let keywords = [[Keyword1]; [Keyword2]; [Keyword3]]
 
 #let summary-sheet() = {
@@ -178,4 +178,3 @@
   #text(size: 22pt, weight: "bold")[Appendix A #h(1.2em) Core Code]
 ]
 #include "sections/A_code.typ"
-

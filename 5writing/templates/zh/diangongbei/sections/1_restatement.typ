@@ -2,12 +2,12 @@
 
 == 问题背景
 
-数学建模是解决实际问题的重要工具。本文研究的问题涉及多维度数据分析与优化决策。
+// [[MMA-PLACEHOLDER:PROBLEM-RESTATEMENT]]
 
 == 问题内容
 
-#strong[问题一：]对给定数据集进行分析和预测，要求模型具有泛化能力。
+// [[MMA-PLACEHOLDER:Q1-RESTATEMENT]]
 
-#strong[问题二：]考虑多因素影响，改进和优化模型，提高预测精度。
+// [[MMA-PLACEHOLDER:Q2-RESTATEMENT]]
 
-#strong[问题三：]结合实际约束条件，设计最优策略方案。
+// [[MMA-PLACEHOLDER:Q3-RESTATEMENT]]

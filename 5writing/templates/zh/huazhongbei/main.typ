@@ -32,7 +32,7 @@
   v(1.4em)
   align(center)[#text(font: jindi-yahei-font, size: 10.5pt, weight: "bold")[摘要]]
   v(0.8em)
-  align(center)[[中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论]]
+  align(center)[[MMA-PLACEHOLDER:ABSTRACT]]
   v(0.75em)
   jindi-keywords([关键词1；关键词2；关键词3])
   pagebreak()

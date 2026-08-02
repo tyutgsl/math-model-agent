@@ -163,7 +163,7 @@
   v(1.35em)
   align(center)[#text(size: 12pt)[#current-year APMCM summary sheet]]
   v(1.2em)
-  [\[Summary: problem overview + methods for each sub-problem + key numerical results + conclusions, 300-500 words\]]
+  [\[MMA-PLACEHOLDER:ABSTRACT\]]
   v(0.45em)
   [#text(size: 15pt, weight: "bold")[Keywords：] #h(0.25em) [Keyword1]; [Keyword2]; [Keyword3]]
 }
@@ -223,4 +223,3 @@
 #counter(heading).update(0)
 = Appendix
 #include("sections/A_code.typ")
-

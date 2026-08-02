@@ -50,7 +50,7 @@
   v(1.2em)
   jindi-abstract-title()
   v(1.1em)
-  [中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论]
+  [MMA-PLACEHOLDER:ABSTRACT]
   v(0.65em)
   jindi-keywords([关键词1；关键词2；关键词3])
 }

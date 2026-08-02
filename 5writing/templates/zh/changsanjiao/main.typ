@@ -112,7 +112,7 @@
   jindi-abstract-title()
   v(0.05em)
   block(inset: (x: 1cm))[
-    [中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论]
+    [MMA-PLACEHOLDER:ABSTRACT]
   ]
 }
 

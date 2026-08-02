@@ -42,7 +42,7 @@
   v(0.25em)
   jindi-abstract-title()
   v(0.55em)
-  align(center)[[中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论，400-600字]]
+  align(center)[[MMA-PLACEHOLDER:ABSTRACT]]
   v(1.15em)
   jindi-keywords([关键词1；关键词2；关键词3])
   pagebreak()

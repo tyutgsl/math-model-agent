@@ -105,7 +105,7 @@
 #import "sections/4_symbols.typ": huashubei-symbol-header, huashubei-symbol-body
 
 #abstract-page(
-  [[中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论]],
+  [[MMA-PLACEHOLDER:ABSTRACT]],
   [[关键词1]、[关键词2]、[关键词3]],
 )
 

@@ -9,7 +9,7 @@
 #let problem-chosen = "A"
 #let paper-title = "[Paper Title]"
 #let paper-date = "June 3, 2026"
-#let summary-placeholder = "[Summary: problem overview + methods for each sub-problem + key numerical results + conclusions, 300-500 words]"
+#let summary-placeholder = "[MMA-PLACEHOLDER:ABSTRACT]"
 #let keywords = "[Keyword1]; [Keyword2]; [Keyword3]"
 #let total-pages = "4"
 

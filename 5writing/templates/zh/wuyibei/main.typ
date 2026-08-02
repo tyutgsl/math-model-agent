@@ -139,7 +139,7 @@
 #v(0.55em)
 #jindi-abstract-title()
 
-[中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论。400-600字。每个子问题单独一段。]
+[MMA-PLACEHOLDER:ABSTRACT]
 
 #pagebreak()
 #align(center)[#text(
@@ -177,175 +177,13 @@
 #toc-entry([C Appendix 核心代码], [7])
 
 #pagebreak()
-= 问题重述
-== 问题背景
-数学建模是解决实际问题的重要工具。本文研究的问题涉及多维度数据分析与优化决策。
 
-== 问题内容
-#par(
-  first-line-indent: 2em,
-)[#bold[问题一：] 对给定数据集进行分析和预测，要求模型具有泛化能力。]
-#v(0.55em)
-#par(
-  first-line-indent: 2em,
-)[#bold[问题二：] 考虑多因素影响，改进和优化模型，提高预测精度。]
-#v(0.55em)
-#par(
-  first-line-indent: 2em,
-)[#bold[问题三：] 结合实际约束条件，设计最优策略方案。]
-
-= 问题分析
-== 问题一的分析
-问题一的关键在于特征工程和模型选择，数据中同时存在线性和非线性特征。
-#v(0.55em)
-
-== 问题二的分析
-问题二涉及多变量分析和模型融合技术，需要识别主要影响因素。
-#v(0.55em)
-
-== 问题三的分析
-问题三是约束优化问题，需要建立目标函数和约束条件。
-#v(0.55em)
-
-= 模型假设
-为简化问题，本文做出以下基本假设：
-#set enum(numbering: "1.", spacing: 0.75em)
-+ 假设题目所给数据真实可靠，不存在系统性的测量误差；
-+ 假设各因素之间的交互作用可以忽略不计；
-+ 假设系统在短期内处于稳定状态；
-+ 假设所有变量连续可微；
-+ 假设缺失值为随机缺失，可采用插补方法处理。
-
-= 符号说明
-#pagebreak()
-#v(-0.55cm)
-#align(center)[#text(
-  font: ("Times New Roman", "SimSun", "Songti SC"),
-  size: 10.5pt,
-)[Table 1 主要符号说明]]
-#align(center)[
-  #table(
-    columns: (3cm, 1fr, 3cm),
-    align: (center, center, center),
-    stroke: (_, y) => if y == 0 {
-      (top: 1.4pt, bottom: 0.75pt)
-    } else if y == 5 {
-      (bottom: 1.4pt)
-    } else { none },
-    inset: 5pt,
-    [符号], [含义], [单位],
-    [$N$], [样本数量], [个],
-    [$M$], [特征维度], [维],
-    [$X$], [特征矩阵], [—],
-    [$y$], [目标变量], [—],
-    [$R^2$], [决定系数], [—],
-  )
-]
-
-= 问题一模型的建立和求解
-== 数据预处理
-采用 Z-score 标准化处理：$x' = (x - mu) / sigma$。
-
-== 模型建立
-采用多元线性回归作为基础模型：
-
-#align(
-  center,
-)[$y = theta_0 + theta_1 x_1 + theta_2 x_2 + dots.c + theta_n x_n + epsilon$ #h(2em) (1)]
-
-同时引入随机森林模型进行对比分析，通过集成多棵决策树提高精度和鲁棒性。
-
-== 求解结果
-随机森林的测试集 $R^2$ 达到 0.896，优于线性回归的 0.834。
-
-= 问题二模型的建立和求解
-== 特征选择
-采用 LASSO 回归筛选关键特征：
-
-#align(
-  center,
-)[$min_(theta) (1 / (2 N)) sum_(i=1)^N (y_i - theta^T x_i)^2 + lambda ||theta||_1$ #h(2em) (2)]
-
-== 模型优化
-基于筛选的关键特征建立优化预测模型，引入交叉项捕捉交互效应。优化后测试集 $R^2$ 从 0.896 提升至 0.923，RMSE 降低约 15%。
-
-#pagebreak()
-= 问题三模型的建立和求解
-== 优化模型
-将问题建模为约束优化问题：
-
-#align(center)[$min f(bold(x)) = sum_(i=1)^n c_i (x_i)$ #h(2em) (3)]
-#align(
-  center,
-)[$"s.t." quad g_j(bold(x)) <= 0, quad h_k(bold(x)) = 0$ #h(2em) (4)]
-
-== 算法求解
-采用遗传算法（种群规模 200，迭代 100 代）进行求解，算法快速收敛到稳定解。
-
-== 结果
-得到最优策略方案：$x_1 = 0.75$，$x_2 = 1.20$，$x_3 = 0.45$，$x_4 = 0.88$。
-
-= 模型评价与推广
-== 模型优点
-#set enum(numbering: "1.", spacing: 0.55em)
-+ 理论基础扎实，推导严谨；
-+ 多模型对比确保最优性；
-+ 可解释性强，计算效率高。
-
-== 模型缺点
-+ 对数据质量有一定要求；
-+ 未考虑时间动态性。
-
-== 推广
-可推广至金融风控、工业生产、智能交通和能源管理等领域。
-
-#pagebreak()
-#appendix-title([Appendix A #h(0.6em) 文件列表])
-#align(center)[#text(
-  font: ("Times New Roman", "SimSun", "Songti SC"),
-  size: 10.5pt,
-)[Table 2 文件列表]]
-#align(center)[
-  #table(
-    columns: (4cm, 1fr),
-    align: (center, center),
-    stroke: (_, y) => if y == 0 {
-      (top: 1.4pt, bottom: 0.75pt)
-    } else if y == 1 {
-      (bottom: 1.4pt)
-    } else { none },
-    inset: 5pt,
-    [文件名], [文件描述],
-    [main.py], [主程序],
-  )
-]
-
-#appendix-title([Appendix B #h(0.6em) 代码])
-#appendix-title([Appendix C #h(0.6em) 核心代码])
-#let code-line(n, body) = grid(
-  columns: (1.4em, 1fr),
-  column-gutter: 0.65em,
-  align: (right, left),
-  text(font: code-font, size: 8.8pt)[#n],
-  text(font: code-font, size: 8.8pt)[#body],
-)
-#block(inset: 0pt, radius: 0pt)[
-  #set text(font: code-font, size: 8.8pt)
-  #code-line(1, [import numpy as np])
-  #code-line(2, [import pandas as pd])
-  #code-line(3, [from sklearn.ensemble import RandomForestRegressor])
-  #code-line(4, [from sklearn.model_selection import train_test_split])
-  #code-line(5, [from sklearn.metrics import r2_score])
-  #code-line(6, [])
-  #code-line(7, [data = pd.read_csv('data.csv')])
-  #code-line(8, [X = data.drop('target', axis=1); y = data['target']])
-  #code-line(9, [X_train, X_test, y_train, y_test = train_test_split(])
-  #code-line(10, [X, y, test_size=0.2, random_state=42])
-  #code-line(11, [)])
-  #code-line(
-    12,
-    [model = RandomForestRegressor(n_estimators=100, random_state=42)],
-  )
-  #code-line(13, [model.fit(X_train, y_train)])
-  #code-line(14, [print(f'R2: {r2_score(y_test, model.predict(X_test)):.4f}')])
-]
+#include("sections/1_restatement.typ")
+#include("sections/2_analysis.typ")
+#include("sections/3_assumptions.typ")
+#include("sections/4_symbols.typ")
+#include("sections/5_problem1.typ")
+#include("sections/6_problem2.typ")
+#include("sections/7_problem3.typ")
+#include("sections/8_evaluation.typ")
+#include("sections/A_code.typ")

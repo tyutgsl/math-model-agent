@@ -193,7 +193,7 @@ Each of us hereby testifies that our team abided by all of the contest's rules a
 #v(1.15em)
 #align(center)[#text(size: 14pt)[#year APMCM summary sheet]]
 #v(1.1em)
-[Summary: problem overview + methods for each sub-problem + key numerical results + conclusions, 300-500 words]
+[MMA-PLACEHOLDER:ABSTRACT]
 #v(0.8em)
 #text(size: 15pt, weight: "bold")[Keywords:] #h(0.4em)#text(
   "[Keyword1]; [Keyword2]; [Keyword3]",
@@ -240,151 +240,12 @@ Each of us hereby testifies that our team abided by all of the contest's rules a
   footer: align(center)[#context counter(page).display()],
 )
 #pagebreak()
-#sec[ I. #h(0.45em) Introduction]
-#subsec[1.1 #h(0.45em) Background]
-Mathematical modeling translates real-world problems into mathematical language. This paper addresses a data-driven optimization problem using both classical and modern computational techniques.
-#v(0.55em)
 
-#subsec[1.2 #h(0.45em) Problem Statement]
-#problem-row[Problem 1][Develop a predictive model with good generalization capability.]
-#problem-row[Problem 2][Improve the model by considering multiple influencing factors.]
-#problem-row[Problem 3][Design optimal strategies under practical constraints.]
-#v(0.55em)
-
-#set par(first-line-indent: 2em, justify: true, leading: 0.95em, spacing: 0.5em)
-#subsec[1.3 #h(0.45em) Our Approach]
-We employ a multi-model comparison strategy ensuring both interpretability and accuracy.
-#v(0.65em)
-
-#sec[II. #h(0.45em) Assumptions and Justifications]
-To simplify the real-world problem, we make the following assumptions:
-
-#set enum(numbering: "1.", spacing: 0.35em)
-+ The provided data is accurate and free from systematic measurement errors.
-+ Interaction effects between different factors are negligible.
-+ The system remains in a steady state over the short term.
-+ All variables are continuous and differentiable.
-+ Missing values can be handled through imputation techniques.
-#v(0.55em)
-
-#sec[III. #h(0.45em) Model Design and Methodology]
-#subsec[3.1 #h(0.45em) Prediction Model]
-#v(0.4em)
-#align(
-  center,
-)[$hat(y) = f(x; theta) = sum_(i=1)^n theta_i phi_i (x)$ #h(7em) (1)]
-#v(0.5em)
-
-#subsec[3.2 #h(0.45em) Optimization Objective]
-#v(0.4em)
-#align(
-  center,
-)[$cal(L)(theta) = 1 / N sum_(i=1)^N (y_i - hat(y)_i)^2 + lambda R(theta)$ #h(5em) (2)]
-#v(0.5em)
-
-#subsec[3.3 #h(0.45em) Ensemble Strategy]
-Random Forest with $n = 100$ estimators and max_depth=10 for robust prediction.
-
-#set page(
-  paper: "a4",
-  margin: (top: 25.4mm, bottom: 25.4mm, left: 31.8mm, right: 31.8mm),
-  numbering: "1",
-  header: header-line(rtext: [5 #h(1em) SENSITIVITY ANALYSIS]),
-  footer: align(center)[#context counter(page).display()],
-)
-#pagebreak()
-#sec[IV. #h(0.45em) Solution and Results]
-#subsec[4.1 #h(0.45em) Problem 1]
-#h(2em)Multiple models were compared:
-#v(0.9em)
-
-#align(center)[#text(
-  size: 13pt,
-  weight: "bold",
-)[Table 1 #h(1em) Model Performance Comparison]]
-#v(0.35em)
-#model-table()
-#v(1.0em)
-
-#h(2em)Random Forest achieves the best $R^2$ of 0.896 on the test set.
-#v(0.75em)
-
-#subsec[4.2 #h(0.45em) Problem 2]
-#h(2em)LASSO-based feature selection identifies 8 key features. The optimized model achieves $R^2 = 0.923$ with 15% RMSE reduction.
-#v(0.85em)
-
-#subsec[4.3 #h(0.45em) Problem 3]
-#h(2em)A genetic algorithm (population size 200, 100 generations) solves the constrained optimization, converging to a stable solution efficiently.
-#v(0.95em)
-
-#sec[V. #h(0.45em) Sensitivity Analysis]
-#h(2em)Parameter perturbation ($plus.minus 20%$) on key parameters shows maximum $R^2$ variation of only 1.5%, confirming strong model robustness.
-#v(0.85em)
-
-#align(center)[#text(
-  size: 13pt,
-  weight: "bold",
-)[Table 2 #h(1em) Sensitivity Analysis]]
-#v(0.35em)
-#sensitivity-table()
-
-#set page(
-  paper: "a4",
-  margin: (top: 25.4mm, bottom: 25.4mm, left: 31.8mm, right: 31.8mm),
-  numbering: "1",
-  header: header-line(rtext: [A #h(1em) CORE CODE]),
-  footer: align(center)[#context counter(page).display()],
-)
-#pagebreak()
-#sec[VI. #h(0.45em) Strengths and Weaknesses]
-#subsec[6.1 #h(0.45em) Strengths]
-+ Solid theoretical foundations with rigorous derivations.
-+ Multi-model comparison ensures optimal selection.
-+ High accuracy ($R^2 = 0.923$) with good interpretability.
-+ Computationally efficient for large-scale applications.
-
-#subsec[6.2 #h(0.45em) Weaknesses]
-+ Assumes data stationarity; may not hold for rapidly changing systems.
-+ Does not capture temporal dynamics explicitly.
-
-#sec[VII. #h(0.45em) Conclusions]
-Our main contributions:
-
-+ Developed a robust prediction framework achieving $R^2 = 0.923$.
-+ Implemented effective feature selection for identifying key factors.
-+ Designed an optimization algorithm for constrained problems.
-+ Validated robustness through comprehensive sensitivity analysis.
-
-The framework achieves high accuracy while maintaining interpretability, and can be extended to various real-world applications.
-
-#sec[VIII. #h(0.45em) References]
-#sec[I. #h(0.45em) Core Code]
-#block(
-  width: 100%,
-  fill: rgb("#f6f6f6"),
-  stroke: (
-    top: (paint: rgb("#cfcfcf"), thickness: 1pt),
-    bottom: (paint: rgb("#cfcfcf"), thickness: 1pt),
-  ),
-  inset: 0pt,
-)[
-  #set text(font: mono, size: 8.2pt)
-  ```python
-  import numpy as np
-  import pandas as pd
-  from sklearn.model_selection import train_test_split
-  from sklearn.ensemble import RandomForestRegressor
-  from sklearn.metrics import r2_score
-
-  data = pd.read_csv('data.csv')
-  X = data.drop('target', axis=1)
-  y = data['target']
-  X_train, X_test, y_train, y_test = train_test_split(
-      X, y, test_size=0.2, random_state=42
-  )
-
-  model = RandomForestRegressor(n_estimators=100, random_state=42)
-  model.fit(X_train, y_train)
-  print(f'R2: {r2_score(y_test, model.predict(X_test)):.4f}')
-  ```
-]
+#include "sections/1_introduction.typ"
+#include "sections/2_assumptions.typ"
+#include "sections/3_model_design.typ"
+#include "sections/4_solution.typ"
+#include "sections/5_sensitivity.typ"
+#include "sections/6_strengths_weaknesses.typ"
+#include "sections/7_conclusions.typ"
+#include "sections/A_code.typ"

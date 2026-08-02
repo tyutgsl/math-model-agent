@@ -29,7 +29,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, Agent, WebSearch, WebFetc
 - 二级标题：黑体 14pt，西文 Arial，左对齐、1.5 倍行距。
 - 三级标题：宋体 12pt、加粗斜体、左对齐、1.5 倍行距。
 - “摘要”标题：微软雅黑 10.5pt 加粗、居中；摘要正文按正文格式。
-- 关键词：整行黑体 12pt 加粗、两端对齐，关键词间使用中文分号。
+- 关键词：整行黑体 12pt 加粗、两端对齐，关键词间使用中文分号,并且全篇论文中的关键词都需要加粗。
 - 正文：中文楷体 12pt；英文和数字优先 Times New Roman 12pt；两端对齐、首行缩进 2 个汉字、1.5 倍行距、段前段后 0。
 - 参考文献标题使用一级标题；条目中文楷体、英文 Times New Roman、12pt、左对齐、无首行缩进、1.5 倍行距，按 `[1]`、`[2]` 连续编号。
 - 公式、图片、三线表和附录仍遵守本 skill 后续规则；若其文字样式未单独指定，继承正文样式。
@@ -48,7 +48,7 @@ templates/en/<竞赛>/main.typ         # Typst 模板
 templates/en/<竞赛>-latex/main.tex   # LaTeX 模板
 ```
 
-所有 `templates/zh` 中文模板已经统一内置金地杯样式文件：Typst 模板目录含 `jindibei-style.typ`，LaTeX 模板目录含 `jindibei-style.tex`。`main.typ`/`main.tex` 必须加载本地样式文件；页面、正文、三级标题和页眉页脚不得在主文件中保留第二套冲突定义。`templates/zh/_shared/` 保存两种引擎的规范源文件，用于维护时同步，不作为论文复制后的运行时依赖。
+保留每个比赛的入口、封面、Logo、章节结构和其他专属资产。公共中文样式只允许存在于 `templates/zh/_shared/jindibei-style.typ` 与 `templates/zh/_shared/jindibei-style.tex`；它们分别是 Typst 与 LaTeX 的唯一权威源。各比赛源模板不得保存第二份公共样式。必须用 `scripts/init_paper_template.ps1` 初始化论文目录，由脚本先复制完整比赛模板，再把对应权威样式注入论文副本，使 `main.typ`/`main.tex` 仍加载论文目录中的本地样式且不产生运行时跨目录依赖。
 
 **LaTeX 模板覆盖范围**：所有中文模板和英文模板均已提供 LaTeX 版本（`-latex` 后缀），使用 xelatex 编译。
 
@@ -117,33 +117,23 @@ MCM/ICM/COMAP -> en/mcm-latex
 
 ### 步骤 2：准备模板
 
-用以下命令检查捆绑模板是否可访问（`SKILL_DIR` 为本 skill 所在目录）：
+使用 PowerShell 7 运行确定性初始化脚本（`SKILL_DIR` 为本 skill 所在目录）：
 
-**Typst 模板**：
-
-```bash
-ls "$SKILL_DIR/templates/zh/<竞赛>/main.typ" 2>/dev/null && echo "OK" || echo "MISSING"
+```powershell
+pwsh -File "$SKILL_DIR/scripts/init_paper_template.ps1" `
+  -TemplateKey "zh/cumcm-latex" `
+  -Destination "$PROJECT_ROOT/paper"
 ```
 
-- **文件存在（OK）**：直接将 `templates/zh/<竞赛>/` 整目录复制到 `paper/`。这些模板自包含本地 `jindibei-style.typ`，复制时不得遗漏该文件。
-- **文件不存在（MISSING）**：说明 skill 未完整安装或在沙箱中，此时依照本 SKILL.md 步骤 3 列出的对应节文件结构，从零重建最小可编译 Typst 框架，并在 `paper/` 内注明"重建自 default 结构"。
+`TemplateKey` 直接使用步骤 1 选定的模板键，例如 `zh/cumcm`、`zh/cumcm-latex` 或 `en/mcm-latex`。脚本必须在目标不存在时运行，并完成以下不可拆分操作：复制比赛专属入口及全部格式资产；中文模板从 `_shared` 注入唯一权威样式；核对入口、源资产和样式哈希。禁止手工复制样式或在比赛模板中维护样式副本。
 
-存在匹配模板时，绝不从零开始写论文。
-
-**LaTeX 模板**：
-
-```bash
-ls "$SKILL_DIR/templates/zh/<竞赛>-latex/main.tex" 2>/dev/null && echo "OK" || echo "MISSING"
-```
-
-- **文件存在（OK）**：将 `templates/zh/<竞赛>-latex/` 整目录复制到 `paper/`，复制时不得遗漏本地 `jindibei-style.tex`。
-- **文件不存在（MISSING）**：说明 skill 未完整安装或在沙箱中，此时依照本 SKILL.md 步骤 3 列出的对应节文件结构，从零重建最小可编译 LaTeX 框架，并在 `paper/` 内注明"重建自 default-latex 结构"。
+若模板或权威样式缺失，停止并报告 skill 安装不完整；存在匹配模板时绝不从零重建，也不得用其他比赛模板替代。
 
 ### 步骤 2A：写作前定义并验证样式集（强制闸门）
 
 本步骤必须发生在任何摘要、正文、图题、表题或参考文献内容写入之前。读取 `style_profiles/jindibei-word.md`，并完成以下事项：
 
-1. 确认所选中文模板已加载本地 `jindibei-style.typ` 或 `jindibei-style.tex`；再比较模板与样式基准，列出页面、题名、三级标题、摘要、关键词、正文、参考文献、页眉和页脚的所有差异。
+1. 确认初始化脚本已把 `_shared` 权威源复制为论文副本中的 `jindibei-style.typ` 或 `jindibei-style.tex`，且入口已加载它；再比较模板与样式基准，列出页面、题名、三级标题、摘要、关键词、正文、参考文献、页眉和页脚的所有差异。
 2. 在 `paper/FORMAT_SPEC.md` 固化最终参数和优先级依据。该文件是格式验收的唯一口径；不得一边写正文一边临时改变样式。
 3. 需要调整格式时优先修改本地 `jindibei-style.typ` 或 `jindibei-style.tex`，并删除 `main.typ`/`main.tex` 中冲突的旧定义；再创建最小格式探针。章节文件只写语义内容，不重复硬编码字体、字号、缩进或页眉页脚。
 4. 编译并渲染格式探针，核对字体是否真实加载、标题层级是否正确、正文首行缩进与行距是否一致、页脚是否居中。
@@ -364,7 +354,9 @@ A_code.typ
 
 模型选择论证必须逐项回应以下原则：模型与题意匹配；假设合理；变量、目标和约束完整；结果可解释；代码可复现；已经实施误差、稳定性和敏感性检验。违反题意或关键约束的模型应说明为未通过准入，而不是只用一个较差的综合分数带过。
 
-优先用一张紧凑的同口径比较表配合学术段落解释，不要堆砌训练日志。表中数值必须来自结果记录；正文使用真实模型名称，不出现“组合链 A 文件”“内部任务清单”等工作流痕迹。摘要只写最终采用的方法和关键结果，不必重复三条链的全部细节。
+每个核心子问题的候选路线比较在论文中**只能出现一张同口径比较表和紧随其后的一段比较文字**，不得增加第二张比较表、比较图、分路线小节或第二段补充比较。用隐藏注释 `MMA-COMPARISON-TABLE:Qn` 与 `MMA-COMPARISON-PARAGRAPH:Qn` 分别标记这两项，供 `6verity` 计数；Typst 使用 `//`，LaTeX 使用 `%`。表中集中给出三条路线的模型构成、准入结论和统一指标；单段文字集中解释择优依据、未入选原因、差异机制及适用边界。
+
+只有最终入选路线可以在后文展开变量、假设、目标函数、约束、公式推导、算法步骤、参数和结果解释。非入选路线只能在上述一表一段中被概括，禁止出现独立公式、推导、伪代码、算法流程图、参数表或专属结果图。三条路线的完整实现、日志与详细试验证据留在 `RESULTS_REPORT.md` 和可复现代码中，不搬入论文。表中数值必须来自结果记录；正文使用真实模型名称，不出现工作流内部文件名。摘要只写最终采用的方法和关键结果。
 
 ### 步骤 5：参考文献
 

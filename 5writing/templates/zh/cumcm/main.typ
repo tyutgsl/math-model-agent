@@ -102,7 +102,7 @@
 #paper-title[[论文标题]]
 
 #abstract-cn[
-  [中文摘要内容：问题概述 + 每个子问题的方法和数值结果 + 结论]
+  [MMA-PLACEHOLDER:ABSTRACT]
 ][
   [关键词1] #h(1em) [关键词2] #h(1em) [关键词3]
 ]
