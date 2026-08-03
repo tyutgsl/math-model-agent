@@ -25,10 +25,11 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, Agent, WebSearch, WebFetc
 1. 论文入口文件：`main.typ`（Typst）或 `main.tex`（LaTeX）。
 2. 正文章节目录或若干正文文件（`.typ` 或 `.tex`）。
 3. 参考文献文件（`references.typ` 或 `references.tex`）。
-4. 前序阶段的分析、建模、结果、图示报告。
-5. 图表目录
-6. 可复现代码目录。
-7. 编译后的 PDF，或可由入口文件编译得到的输出 PDF。
+4. 网络来源记录 `reports/REFERENCE_SOURCES.md`。
+5. 前序阶段的分析、建模、结果、图示报告。
+6. 图表目录
+7. 可复现代码目录。
+8. 编译后的 PDF，或可由入口文件编译得到的输出 PDF。
 
 不要假设论文目录一定叫 `paper/`，也不要假设结果文件一定在项目根。若项目使用不同命名，按实际结构传参并在 `reports/VERIFY_REPORT.md` 中说明。
 
@@ -48,6 +49,7 @@ bash "$SCRIPT_PATH" \
   --main "$MAIN_FILE" \
   --sections-dir "$SECTIONS_DIR" \
   --references "$REFERENCES_FILE" \
+  --reference-sources "$REFERENCE_SOURCES_FILE" \
   --figures-dir "$FIGURES_DIR" \
   --results-file "$RESULTS_FILE" \
   --problem-analysis "$PROBLEM_ANALYSIS_FILE" \
@@ -143,6 +145,9 @@ bash "$SCRIPT_PATH" \
 
 - 参考文献文件是否存在，或模板是否采用了其他真实参考文献机制。
 - 正文引用标记（Typst 的 `@label`/`#super`，LaTeX 的 `\cite{}`）是否能对应到真实参考文献。
+- 每条正式文献是否经过互联网核验，并在 `reports/REFERENCE_SOURCES.md` 中以 `MMA-REFERENCE-SOURCE:<引用键>` 记录题名、可点击 URL、检索日期、支持的正文内容和 PASS 结论。
+- 网络出处是否优先使用 DOI、期刊/出版社、官方机构或作者/机构论文库；不得把搜索摘要或聚合转载页作为唯一来源。无法联网或无法核验的条目不得保留。
+- 最终交付说明是否按引用键向用户列出题名、网络出处链接及其支持内容，而不是只给出论文内编号。
 - 中文论文 caption、表题、摘要语言保持中文；英文论文保持英文。
 - 选定的模板入口是否保留所选比赛模板的必要封面、摘要、编号、页眉页脚或提交格式。
 - 不要把模板结构误删成普通空白文档。
@@ -228,6 +233,8 @@ PASS / FAIL
 
 ## 三条组合链比较与模型选择
 
+## 参考文献网络出处
+
 ## 文本质量门禁
 
 ## 编译
@@ -263,6 +270,8 @@ PASS / FAIL
 - 任一核心子问题的路线比较不是恰好“一张比较表＋一段比较文字”，或缺少对应计数标记。
 - 非入选路线在一表一段之外出现公式推导、算法步骤、参数表、专属图或独立小节。
 - 正文泄露内部工作流文件名。
+- 正式参考文献没有网络核验记录，或来源记录缺少引用键、题名、合法 URL、检索日期、支持内容及 PASS 结论中的任一项。
+- 使用搜索摘要、聚合转载页作为唯一文献出处，或最终交付未向用户说明参考文献的网络出处。
 - 引用的图片不存在。
 - 关键数值与结果记录冲突。
 - 分析报告明确要求三条组合链，但代码阶段未实际完成同口径比较，或论文正文没有说明模型选择依据和优劣原因。

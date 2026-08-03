@@ -12,6 +12,8 @@ Options:
   --main FILE            Paper entry file. Supports both Typst (main.typ) and LaTeX (main.tex). Defaults to <paper-dir>/main.typ, then main.tex.
   --sections-dir DIR     Section directory. Defaults to <paper-dir>/sections when it exists.
   --references FILE      Reference file. Defaults to <paper-dir>/references.typ when it exists.
+  --reference-sources FILE
+                          Network provenance report. Defaults to <root-dir>/reports/REFERENCE_SOURCES.md when it exists.
   --figures-dir DIR      Figure directory. Defaults to <root-dir>/figures when it exists.
   --results-file FILE    Result summary file. Defaults to <root-dir>/reports/RESULTS_REPORT.md when it exists.
   --problem-analysis FILE
@@ -32,6 +34,7 @@ ROOT_DIR="${ROOT_DIR:-}"
 MAIN_FILE="${MAIN_FILE:-}"
 SECTIONS_DIR="${SECTIONS_DIR:-}"
 REFERENCES_FILE="${REFERENCES_FILE:-}"
+REFERENCE_SOURCES_FILE="${REFERENCE_SOURCES_FILE:-}"
 FIGURES_DIR="${FIGURES_DIR:-}"
 RESULTS_FILE="${RESULTS_FILE:-}"
 PROBLEM_ANALYSIS_FILE="${PROBLEM_ANALYSIS_FILE:-}"
@@ -60,6 +63,10 @@ while [ "$#" -gt 0 ]; do
       ;;
     --references)
       REFERENCES_FILE="${2:-}"
+      shift 2
+      ;;
+    --reference-sources)
+      REFERENCE_SOURCES_FILE="${2:-}"
       shift 2
       ;;
     --figures-dir)
@@ -154,6 +161,10 @@ if [ -z "$REFERENCES_FILE" ]; then
   fi
 fi
 
+if [ -z "$REFERENCE_SOURCES_FILE" ] && [ -f "$ROOT_DIR/reports/REFERENCE_SOURCES.md" ]; then
+  REFERENCE_SOURCES_FILE="$ROOT_DIR/reports/REFERENCE_SOURCES.md"
+fi
+
 if [ -z "$FIGURES_DIR" ] && [ -d "$ROOT_DIR/figures" ]; then
   FIGURES_DIR="$ROOT_DIR/figures"
 fi
@@ -176,7 +187,7 @@ if [ -z "$ALL_RESULTS_FILE" ] && [ -n "$FIGURES_DIR" ] && [ -f "$FIGURES_DIR/all
   ALL_RESULTS_FILE="$FIGURES_DIR/all_results.json"
 fi
 
-export PAPER_DIR ROOT_DIR MAIN_FILE SECTIONS_DIR REFERENCES_FILE FIGURES_DIR
+export PAPER_DIR ROOT_DIR MAIN_FILE SECTIONS_DIR REFERENCES_FILE REFERENCE_SOURCES_FILE FIGURES_DIR
 export RESULTS_FILE PROBLEM_ANALYSIS_FILE ALL_RESULTS_FILE NO_INTERNAL_CHECK
 if [ "${#EXTRA_INTERNAL_TERMS[@]}" -gt 0 ]; then
   EXTRA_INTERNAL_TERMS_STR="$(printf '%s\n' "${EXTRA_INTERNAL_TERMS[@]}")"
@@ -223,6 +234,7 @@ root = Path(os.environ["ROOT_DIR"])
 main = Path(os.environ["MAIN_FILE"])
 sections_dir = opt_path("SECTIONS_DIR")
 refs = opt_path("REFERENCES_FILE")
+reference_sources = opt_path("REFERENCE_SOURCES_FILE")
 figures_dir = opt_path("FIGURES_DIR")
 results_file = opt_path("RESULTS_FILE")
 problem_analysis = opt_path("PROBLEM_ANALYSIS_FILE")
@@ -310,6 +322,8 @@ if figures_dir:
     info(f"figures dir: {figures_dir}")
 if results_file:
     info(f"results file: {results_file}")
+if reference_sources:
+    info(f"reference sources file: {reference_sources}")
 
 if not paper.exists():
     fail(f"paper directory not found: {paper}")
@@ -590,20 +604,68 @@ else:
         if len(cap) < 4:
             warn("very short figure caption")
 
+required_reference_keys = set()
 if refs and refs.exists():
     refs_text = read(refs)
     if len(refs_text.strip()) < 80:
         warn(f"{rel(refs)} looks very short")
     if is_typst:
         citation_re = r"@\w[\w:-]*|#cite\("
+        defined_labels = set(re.findall(r"<([\w:-]+)>", paper_text))
+        required_reference_keys.update(
+            key for key in re.findall(r"@([\w:-]+)", paper_text)
+            if key not in defined_labels
+        )
+        for cite_body in re.findall(r"#cite\((.*?)\)", paper_text, re.S):
+            required_reference_keys.update(re.findall(r"[\"<]([\w:-]+)[\">]", cite_body))
+        required_reference_keys.update(re.findall(r"(?m)^@\w+\{\s*([^,\s]+)", refs_text))
     else:
         citation_re = r"\\cite\w*\{[^}]+\}"
+        for cite_body in re.findall(r"\\cite\w*\{([^}]+)\}", paper_text):
+            required_reference_keys.update(key.strip() for key in cite_body.split(",") if key.strip())
+        required_reference_keys.update(
+            re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", refs_text)
+        )
+        required_reference_keys.update(re.findall(r"(?m)^@\w+\{\s*([^,\s]+)", refs_text))
     if re.search(citation_re, paper_text):
         info("citation markers detected")
     else:
         warn(f"{rel(refs)} exists but no citation markers detected in paper")
 else:
     warn("references file not supplied/found; skip reference completeness check")
+
+if required_reference_keys:
+    if not reference_sources or not reference_sources.exists():
+        fail(
+            "references are used but network provenance report is missing: "
+            "reports/REFERENCE_SOURCES.md"
+        )
+    else:
+        source_text = read(reference_sources)
+        marker_re = re.compile(r"MMA-REFERENCE-SOURCE:([\w:.-]+)")
+        markers = list(marker_re.finditer(source_text))
+        source_keys = [match.group(1) for match in markers]
+        if len(source_keys) != len(set(source_keys)):
+            fail("duplicate MMA reference-source markers detected")
+        missing_source_keys = sorted(required_reference_keys - set(source_keys))
+        if missing_source_keys:
+            fail("missing network provenance for citation keys: " + ", ".join(missing_source_keys))
+        for index, match in enumerate(markers):
+            key = match.group(1)
+            end = markers[index + 1].start() if index + 1 < len(markers) else len(source_text)
+            block = source_text[match.end():end]
+            if not re.search(r"https?://[^\s)>]+", block):
+                fail(f"reference source {key} has no valid http(s) URL")
+            if not re.search(r"\b20\d{2}-\d{2}-\d{2}\b", block):
+                fail(f"reference source {key} has no YYYY-MM-DD retrieval date")
+            if not re.search(r"(?im)^\s*-\s*(?:题名|Title)\s*[：:]\s*\S", block):
+                fail(f"reference source {key} has no title")
+            if not re.search(r"(?im)^\s*-\s*(?:支持内容|Supports)\s*[：:]\s*\S", block):
+                fail(f"reference source {key} does not state what it supports")
+            if not re.search(r"(?i)\bPASS\b", block):
+                fail(f"reference source {key} is not marked PASS")
+        if not missing_source_keys:
+            info(f"network provenance covers {len(required_reference_keys)} reference key(s)")
 
 if results_file and results_file.exists():
     results_text = read(results_file)
